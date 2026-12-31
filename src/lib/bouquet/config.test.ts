@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cardOptions, elements, presets } from "@/data/bouquet";
-import { addPiece, applyPreset, countOf, emptyConfig, isEmpty, moveItem, recolorItem, setCard } from "./config";
+import { addPiece, applyPreset, countOf, emptyConfig, isEmpty, moveItem, recolorItem, setCard, tidy } from "./config";
 import { estimate } from "./pricing";
 import { detailText, inquiryText } from "./summary";
 import { restore, serialize } from "./storage";
@@ -29,7 +29,9 @@ describe("pieces", () => {
     const config = add(emptyConfig(), "tulipan", "rojo", 2);
     expect(recolorItem(config, 1, "blanco").items.map((i) => i.variantId)).toEqual(["blanco", "rojo"]);
     expect(recolorItem(config, 1, "violeta")).toBe(config);
-    expect(moveItem(config, 2, 40, -20).items[1]).toMatchObject({ x: 40, y: -20 });
+    const moved = moveItem(config, 2, 540, 380);
+    expect(moved.items[0]).toBe(config.items[0]);
+    expect(moved.items[1]).toMatchObject({ x: config.items[1].x, y: config.items[1].y, dx: expect.any(Number) });
   });
 
   it("builds every preset completely", () => {
@@ -54,6 +56,17 @@ describe("estimate", () => {
     expect(result.total).toBe(0);
     expect(result.lines.every((line) => line.amount === null)).toBe(true);
     expect(result.pending).toEqual(["2 florcitas blancas", "Papel kraft", "Cinta roja", "Tarjeta con dedicatoria"]);
+  });
+
+  it("adds the card's cost once Tita sets it", () => {
+    const config = add(emptyConfig(), "rosa", "roja", 1);
+    cardOptions.price = 2500;
+    try {
+      expect(estimate(config).total).toBe(12500);
+      expect(estimate(setCard(config, { enabled: true })).total).toBe(15000);
+    } finally {
+      cardOptions.price = null;
+    }
   });
 
   it("charges nothing for an empty bouquet", () => {
@@ -135,6 +148,20 @@ describe("storage", () => {
     if (result) expect(isEmpty(result.config)).toBe(true);
   });
 
+  it("keeps manual positions and ignores broken ones", () => {
+    const config = moveItem(add(emptyConfig(), "rosa", "roja", 2), 1, 450, 400);
+    expect(restore(serialize(config))!.config).toEqual(config);
+    const saved = JSON.parse(serialize(config));
+    saved.config.items[0].dx = "far";
+    expect(restore(JSON.stringify(saved))!.config.items[0].dx).toBeUndefined();
+  });
+
+  it("treats a chosen wrap or ribbon as progress worth keeping", () => {
+    expect(isEmpty(emptyConfig())).toBe(true);
+    expect(isEmpty({ ...emptyConfig(), wrapId: "tul" })).toBe(false);
+    expect(isEmpty({ ...emptyConfig(), ribbonId: "roja" })).toBe(false);
+  });
+
   it("never reuses an id after restoring", () => {
     const saved = JSON.parse(serialize(add(emptyConfig(), "rosa", "roja", 2)));
     saved.config.nextId = 1;
@@ -144,6 +171,16 @@ describe("storage", () => {
 });
 
 describe("history", () => {
+  it("does not record steps that change nothing", () => {
+    let state = initialState();
+    const tidyUp = () => (state = bouquetReducer(state, { type: "update", update: tidy }));
+    state = bouquetReducer(state, { type: "update", update: (c) => add(c, "rosa", "roja", 3) });
+    tidyUp();
+    const steps = state.past.length;
+    tidyUp();
+    expect(state.past).toHaveLength(steps);
+  });
+
   it("undoes and redoes, but skips typing in the card", () => {
     let state = initialState();
     const step = (update: (c: typeof state.present) => typeof state.present, track = true) => {

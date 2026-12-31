@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { elements, styles } from "@/data/bouquet";
 import { getElement, unitPrice } from "./options";
 import { arrange, compose, crowding, neckline, place, STAGE } from "./layout";
-import { addPiece, emptyConfig, removeItem, removeLast } from "./config";
+import { addPiece, emptyConfig, moveItem, removeItem, removeLast } from "./config";
 import type { BouquetConfig } from "@/types/bouquet";
 
 const build = (...pieces: [string, string, number][]): BouquetConfig =>
@@ -110,6 +110,56 @@ describe("layout engine", () => {
     const config = mixed();
     const moved = { ...config, items: config.items.map((i) => ({ ...i, x: 0, y: 0 })) };
     expect(arrange(moved.items, "clasico")).toEqual(arrange(config.items, "clasico"));
+  });
+
+  it("drops a moved piece where it was released and leaves the rest in place", () => {
+    const config = mixed();
+    const before = compose(config);
+    const piece = before.find((s) => s.itemId === 5)!;
+    const after = compose(moveItem(config, 5, 520, 330));
+    const moved = after.find((s) => s.itemId === 5)!;
+    expect(moved.x).toBeCloseTo(520, 0);
+    expect(moved.y).toBeCloseTo(330, 0);
+    expect(moved.width).toBe(piece.width);
+    for (const other of before.filter((s) => s.role === "piece" && s.itemId !== 5)) {
+      expect(after.find((s) => s.key === other.key)).toEqual(other);
+    }
+  });
+
+  it("never lets a moved piece leave the stage or sink into the paper", () => {
+    for (const [x, y] of [[-900, -900], [5000, 200], [500, 5000], [0, 1250]]) {
+      let config = moveItem(mixed(), 5, x, y);
+      for (let i = 0; i < 4; i++) {
+        const sprites = compose(config);
+        const wrap = sprites.find((s) => s.role === "wrap-front")!;
+        const sprite = sprites.find((s) => s.itemId === 5)!;
+        expect(sprite.x - sprite.width / 2).toBeGreaterThanOrEqual(0);
+        expect(sprite.x + sprite.width / 2).toBeLessThanOrEqual(STAGE.width);
+        expect(sprite.y - sprite.height / 2).toBeGreaterThanOrEqual(0);
+        expect(sprite.y).toBeLessThan(neckline(sprite.x, wrap));
+        config = addPiece(config, "girasol", "amarillo");
+      }
+    }
+  });
+
+  it("barely shifts the bouquet when one piece is added", () => {
+    const species = elements.filter((e) => e.kind === "flower").map((e) => [e.id, e.variants[0].id] as const);
+    const shifts: number[] = [];
+    let config = build(["girasol", "amarillo", 1], ["rosa", "roja", 1], ["margarita", "blanca", 1]);
+    while (config.items.length < 24) {
+      const next = addPiece(config, ...species[config.items.length % species.length]);
+      const after = compose(next);
+      const pieces = compose(config).filter((s) => s.role === "piece");
+      shifts.push(Math.max(...pieces.map((a) => {
+        const b = after.find((s) => s.key === a.key)!;
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      })));
+      config = next;
+    }
+    // Small bouquets zoom out as they grow; bigger ones hold still.
+    expect(Math.max(...shifts)).toBeLessThan(130);
+    const settled = shifts.slice(8).sort((a, b) => a - b);
+    expect(settled[Math.floor(settled.length / 2)]).toBeLessThan(15);
   });
 
   it("places the first flower at the center", () => {

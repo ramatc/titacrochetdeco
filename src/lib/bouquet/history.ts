@@ -31,7 +31,8 @@ export function bouquetReducer(state: BouquetState, action: BouquetAction): Bouq
   switch (action.type) {
     case "update": {
       const next = action.update(present);
-      if (next === present) return state;
+      // A step that changes nothing would make "undo" look broken.
+      if (next === present || JSON.stringify(next) === JSON.stringify(present)) return state;
       if (action.track === false) return { ...state, present: next };
       return { past: [...past, present].slice(-LIMIT), present: next, future: [], notice: "" };
     }

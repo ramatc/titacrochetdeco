@@ -1,9 +1,9 @@
 import { cardOptions, defaultStyleId, maxPieces, wraps } from "@/data/bouquet";
 import type { BouquetCard, BouquetConfig, Preset, StyleId } from "@/types/bouquet";
-import { arrange, place } from "./layout";
+import { arrange, movePiece, place } from "./layout";
 import { fitsStyle, getElement, isSelectable } from "./options";
 
-/* Pure operations over a bouquet. Each returns the same object when nothing changes. */
+/* Pure operations over a bouquet. */
 
 export function emptyConfig(): BouquetConfig {
   return {
@@ -17,8 +17,18 @@ export function emptyConfig(): BouquetConfig {
 }
 
 /** True when there is nothing worth keeping. */
-export function isEmpty({ items, card }: BouquetConfig): boolean {
-  return items.length === 0 && !card.enabled && !card.recipient && !card.message && !card.signature;
+export function isEmpty({ items, card, wrapId, ribbonId, styleId }: BouquetConfig): boolean {
+  const initial = emptyConfig();
+  return (
+    items.length === 0 &&
+    wrapId === initial.wrapId &&
+    ribbonId === initial.ribbonId &&
+    styleId === initial.styleId &&
+    !card.enabled &&
+    !card.recipient &&
+    !card.message &&
+    !card.signature
+  );
 }
 
 export function countOf(config: BouquetConfig, elementId: string, variantId?: string): number {
@@ -59,11 +69,9 @@ export function recolorItem(config: BouquetConfig, id: number, variantId: string
   return { ...config, items: config.items.map((item) => (item.id === id ? { ...item, variantId } : item)) };
 }
 
+/** `x` and `y` are stage units: where the piece's center should end up. */
 export function moveItem(config: BouquetConfig, id: number, x: number, y: number): BouquetConfig {
-  return {
-    ...config,
-    items: config.items.map((item) => (item.id === id ? { ...item, x: Math.round(x), y: Math.round(y) } : item)),
-  };
+  return { ...config, items: movePiece(config.items, id, x, y) };
 }
 
 export function tidy(config: BouquetConfig): BouquetConfig {

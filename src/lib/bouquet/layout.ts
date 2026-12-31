@@ -18,8 +18,8 @@ export const STAGE = { width: 1000, height: 1250 } as const;
 const TIE = { x: 500, y: 930 };
 /** Front wrap opening: a V that starts above the tie and climbs to the sides. */
 const NECK = { rise: 124, slope: 0.79 };
-/** Paper extent above and below the tie, used to center it on the stage. */
-const PAPER = { above: 810, below: 275 };
+/** Paper extent above and below the tie, and how high its opening reaches. */
+const PAPER = { above: 810, below: 275, opening: 730 };
 const MAX_CLUSTER = { width: 730, height: 590 };
 
 /** Height of the front wrap's edge at a stage `x`, for a drawn wrap image. */
@@ -46,13 +46,18 @@ function pieceSize({ elementId, variantId }: Piece) {
   return { width: element.width, height: (element.width * variant.asset.height) / variant.asset.width };
 }
 
+/** Where a piece really is: its automatic spot plus any manual displacement. */
+const spot = ({ x, y, dx = 0, dy = 0 }: BouquetItem) => ({ x: x + dx, y: y + dy });
+
 /** Distance between two pieces relative to touching: 1 = edges meet, 0 = stacked. */
 export function crowding(a: BouquetItem, b: BouquetItem): number {
   const sizeA = pieceSize(a);
   const sizeB = pieceSize(b);
+  const from = spot(a);
+  const to = spot(b);
   return Math.hypot(
-    (a.x - b.x) / ((sizeA.width + sizeB.width) / 2),
-    (a.y - b.y) / ((sizeA.height + sizeB.height) / 2),
+    (from.x - to.x) / ((sizeA.width + sizeB.width) / 2),
+    (from.y - to.y) / ((sizeA.height + sizeB.height) / 2),
   );
 }
 
@@ -115,23 +120,31 @@ export function arrange(items: BouquetItem[], styleId: StyleId): BouquetItem[] {
   return items.map((item) => placed.find((p) => p.id === item.id) ?? item);
 }
 
-/** Maps cluster space to the stage. Shared with drag editing. */
-export function clusterFrame(items: BouquetItem[]) {
+/** Extents grow in steps, so most additions leave the framing untouched. */
+const STEP = 80;
+const outward = (value: number) => Math.sign(value) * Math.ceil(Math.abs(value) / STEP) * STEP;
+
+/** Maps cluster space to the stage. Manual moves never change the framing. */
+function clusterFrame(items: BouquetItem[]) {
   const boxes = items.map((item) => {
     const { width, height } = pieceSize(item);
     // Room for the slight turn each piece gets.
     const half = { x: width * 0.53, y: height * 0.53 };
     return { left: item.x - half.x, right: item.x + half.x, top: item.y - half.y, bottom: item.y + half.y };
   });
-  const left = Math.min(0, ...boxes.map((b) => b.left));
-  const right = Math.max(0, ...boxes.map((b) => b.right));
-  const top = Math.min(0, ...boxes.map((b) => b.top));
-  const bottom = Math.max(0, ...boxes.map((b) => b.bottom));
+  const left = outward(Math.min(0, ...boxes.map((b) => b.left)));
+  const right = outward(Math.max(0, ...boxes.map((b) => b.right)));
+  const top = outward(Math.min(0, ...boxes.map((b) => b.top)));
+  const bottom = outward(Math.max(0, ...boxes.map((b) => b.bottom)));
 
-  const centerX = (left + right) / 2;
+  // Small bouquets are centered exactly. In bigger ones, recentering only for
+  // clear imbalances keeps pieces still.
+  const middle = (Math.min(...boxes.map((b) => b.left)) + Math.max(...boxes.map((b) => b.right))) / 2;
+  const centerX = items.length === 0 ? 0 : items.length < 6 ? middle : Math.trunc(middle / STEP) * STEP;
+  const reach = 2 * Math.max(right - centerX, centerX - left);
 
   const fit = (scale: number) => {
-    const spread = Math.max((right - left) * scale, (bottom - top) * scale * 0.9);
+    const spread = Math.max(reach * scale, (bottom - top) * scale * 0.9);
     const wrap = Math.min(1, Math.max(0.42, spread / 600));
     // Small bouquets are shown closer, so they never look lost on the stage.
     const zoom = Math.min(2, 1 / wrap);
@@ -143,10 +156,13 @@ export function clusterFrame(items: BouquetItem[]) {
       const edge = TIE.y - NECK.rise * wrap - (Math.abs(item.x - centerX) + halfWidth) * scale * NECK.slope;
       return edge - (item.y + height * 0.4) * scale;
     });
-    return { scale, wrap, zoom, centerX, originY: Math.min(TIE.y, ...rest) };
+    const lowest = Math.min(TIE.y, ...rest);
+    // Raise the flowers into the opening when there is empty paper above them.
+    const spare = lowest + top * scale - (TIE.y - PAPER.opening * wrap);
+    return { scale, wrap, zoom, centerX, originY: Math.floor((lowest - Math.max(0, spare) * 0.45) / 40) * 40 };
   };
 
-  let frame = fit(Math.min(1, MAX_CLUSTER.width / (right - left || 1), MAX_CLUSTER.height / (bottom - top || 1)));
+  let frame = fit(Math.min(1, MAX_CLUSTER.width / (reach || 1), MAX_CLUSTER.height / (bottom - top || 1)));
   // Tall bouquets may still touch the top edge: shrink until they fit.
   const overflows = ({ scale, wrap, zoom, originY }: typeof frame) =>
     (TIE.y - originY - top * scale) * zoom > tieHeight(wrap * zoom) - 24;
@@ -159,8 +175,9 @@ function tieHeight(wrapUnit: number): number {
   return STAGE.height / 2 + ((PAPER.above - PAPER.below) / 2) * wrapUnit;
 }
 
-export function compose(config: BouquetConfig): Sprite[] {
-  const frame = clusterFrame(config.items);
+/** Conversions between cluster space and the stage for a set of pieces. */
+function geometry(items: BouquetItem[]) {
+  const frame = clusterFrame(items);
   const size = frame.scale * frame.zoom;
   const wrapUnit = frame.wrap * frame.zoom;
   // Everything is laid out around the tie, then zoomed and centered as a whole.
@@ -171,6 +188,38 @@ export function compose(config: BouquetConfig): Sprite[] {
   });
   const wrapSize = { width: STAGE.width * wrapUnit, height: STAGE.height * wrapUnit };
   const wrapCenter = { x: tie.x, y: tie.y - (TIE.y - STAGE.height / 2) * wrapUnit };
+  const wrap = { ...wrapCenter, ...wrapSize };
+
+  const toStage = ({ x, y }: { x: number; y: number }) =>
+    stage(TIE.x + (x - frame.centerX) * frame.scale, frame.originY + y * frame.scale);
+  const toCluster = ({ x, y }: { x: number; y: number }) => ({
+    x: (x - tie.x) / frame.zoom / frame.scale + frame.centerX,
+    y: ((y - tie.y) / frame.zoom + TIE.y - frame.originY) / frame.scale,
+  });
+  /** Keeps a hand-placed piece on the stage, over the wrap and out of the paper. */
+  const contain = (piece: Piece, point: { x: number; y: number }) => {
+    const natural = pieceSize(piece);
+    const half = { x: natural.width * size * 0.53, y: natural.height * size * 0.53 };
+    const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+    const reach = Math.min(STAGE.width / 2 - half.x, wrapSize.width * 0.4);
+    const x = clamp(point.x, tie.x - reach, tie.x + reach);
+    return { x, y: clamp(point.y, half.y, Math.max(half.y, neckline(x, wrap) - half.y * 0.6)) };
+  };
+  return { size, wrapUnit, tie, wrapSize, wrapCenter, toStage, toCluster, contain };
+}
+
+/** Moves one piece to a stage point. No other piece is affected. */
+export function movePiece(items: BouquetItem[], id: number, x: number, y: number): BouquetItem[] {
+  const { toCluster, contain } = geometry(items);
+  return items.map((item) => {
+    if (item.id !== id) return item;
+    const target = toCluster(contain(item, { x, y }));
+    return { ...item, dx: Math.round(target.x - item.x), dy: Math.round(target.y - item.y) };
+  });
+}
+
+export function compose(config: BouquetConfig): Sprite[] {
+  const { size, wrapUnit, tie, wrapSize, wrapCenter, toStage, contain } = geometry(config.items);
 
   const stems: Sprite[] = [];
   const foliage: Sprite[] = [];
@@ -181,7 +230,8 @@ export function compose(config: BouquetConfig): Sprite[] {
     const variant = getVariant(item.elementId, item.variantId);
     if (!element || !variant) continue;
 
-    const center = stage(TIE.x + (item.x - frame.centerX) * frame.scale, frame.originY + item.y * frame.scale);
+    const moved = item.dx !== undefined || item.dy !== undefined;
+    const center = moved ? contain(item, toStage(spot(item))) : toStage(item);
     const natural = pieceSize(item);
     const width = natural.width * size;
     const height = natural.height * size;
@@ -251,7 +301,7 @@ export function compose(config: BouquetConfig): Sprite[] {
         itemId: item.id,
       },
       // Lower pieces are closer to the viewer; complements always stay visible.
-      depth: item.y + (element.layer ?? 0) + (element.kind === "complement" ? 10_000 : 0),
+      depth: spot(item).y + (element.layer ?? 0) + (element.kind === "complement" ? 10_000 : 0),
     });
   }
   pieces.sort((a, b) => a.depth - b.depth || a.sprite.itemId! - b.sprite.itemId!);
@@ -273,7 +323,7 @@ export function compose(config: BouquetConfig): Sprite[] {
       ? [{ key: "ribbon", role: "ribbon" as const, asset: ribbon.asset, label: ribbon.name, x: tie.x, y: tie.y + 5 * wrapUnit, width: 160 * wrapUnit, height: 90 * wrapUnit, rotation: 0 }]
       : []),
     ...(config.card.enabled
-      ? [{ key: "card", role: "card" as const, asset: cardOptions.asset, label: "tarjeta", x: tie.x - 215 * wrapUnit, y: tie.y + 60 * wrapUnit, width: 190 * wrapUnit, height: 190 * wrapUnit, rotation: -7 }]
+      ? [{ key: "card", role: "card" as const, asset: cardOptions.asset, label: "tarjeta", x: tie.x - 140 * wrapUnit, y: tie.y + 118 * wrapUnit, width: 190 * wrapUnit, height: 190 * wrapUnit, rotation: -7 }]
       : []),
   ];
 }

@@ -126,8 +126,12 @@ export type BouquetItem = {
   id: number;
   elementId: string;
   variantId: string;
+  /** Automatic position, in cluster space. It alone decides the framing. */
   x: number;
   y: number;
+  /** Manual displacement from the automatic position. */
+  dx?: number;
+  dy?: number;
 };
 
 export type BouquetCard = {

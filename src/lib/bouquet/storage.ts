@@ -23,10 +23,11 @@ const text = (value: unknown) => (typeof value === "string" ? value : "");
 
 function readItem(value: unknown): BouquetItem | null {
   if (!isObject(value)) return null;
-  const { id, elementId, variantId, x, y } = value;
+  const { id, elementId, variantId, x, y, dx, dy } = value;
   if (!Number.isSafeInteger(id) || !Number.isFinite(x) || !Number.isFinite(y)) return null;
   if (!isSelectable(text(elementId), text(variantId))) return null;
-  return { id: id as number, elementId: text(elementId), variantId: text(variantId), x: x as number, y: y as number };
+  const moved = Number.isFinite(dx) && Number.isFinite(dy) ? { dx: dx as number, dy: dy as number } : {};
+  return { id: id as number, elementId: text(elementId), variantId: text(variantId), x: x as number, y: y as number, ...moved };
 }
 
 /** Reads saved data defensively. `dropped` counts options that are gone. */

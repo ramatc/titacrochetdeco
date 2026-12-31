@@ -160,7 +160,7 @@ export const elements: BouquetElement[] = [
 
 /** Redondo and silvestre are ready for the engine but await Tita's approval. */
 export const styles: BouquetStyle[] = [
-  { id: "clasico", name: "Clásico", description: "Natural y abierto", approved: true, spacing: 0.8, stretchX: 1.12, stretchY: 1, variation: 26 },
+  { id: "clasico", name: "Clásico", description: "Natural y abierto", approved: true, spacing: 0.8, stretchX: 1.35, stretchY: 0.85, variation: 26 },
   { id: "redondo", name: "Redondo", description: "Compacto y parejo", approved: false, spacing: 0.7, stretchX: 1, stretchY: 1, variation: 0 },
   { id: "silvestre", name: "Silvestre", description: "Alturas variadas", approved: false, spacing: 0.88, stretchX: 1.05, stretchY: 1.25, variation: 80 },
 ];
