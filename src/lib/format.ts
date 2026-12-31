@@ -6,8 +6,13 @@ const ars = new Intl.NumberFormat("es-AR", {
   maximumFractionDigits: 0,
 });
 
+/** Plain ARS amount, e.g. "$ 12.500". */
+export function formatAmount(amount: number): string {
+  return ars.format(amount);
+}
+
 export function formatPrice(product: Pick<Product, "price" | "priceFrom">): string {
   if (product.price === null) return "Consultar precio";
-  const amount = ars.format(product.price);
+  const amount = formatAmount(product.price);
   return product.priceFrom ? `Desde ${amount}` : amount;
 }
