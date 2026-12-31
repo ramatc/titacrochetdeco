@@ -50,8 +50,9 @@ a ready-made message (product name, price and link) to the clipboard and open
 
 ### Bouquet builder
 
-`/arma-tu-ramo` is unlinked and `noindex` until `bouquetBuilderPublished` is `true` in
-`src/data/bouquet.ts`. To add a flower, add its image to `public/images/ramo/` and an entry
+`/arma-tu-ramo` is linked from the site while `bouquetBuilderLinked` is `true` in
+`src/data/bouquet.ts`. It stays `noindex`, with an "En preparación" note, until
+`bouquetBuilderPublished` is `true`. To add a flower, add its image to `public/images/ramo/` and an entry
 to `elements`; the engine in `src/lib/bouquet/` needs no changes. Pending images, prices and
 decisions are listed in [`docs/bouquet-assets.md`](docs/bouquet-assets.md).
 

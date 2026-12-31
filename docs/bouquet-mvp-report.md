@@ -23,7 +23,7 @@ fotos definitivas y la medida de la tarjeta. Falta también una prueba en teléf
 | Exportación PNG | Completa | 2000 × 2500 px, igual a la vista previa |
 | Resumen final | Completa | |
 | Copiado y consulta a Instagram | Completa | Copia el mensaje y abre el chat; no envía nada |
-| Navegación desde el sitio | Pendiente | Lista y probada; se activa al publicar |
+| Navegación desde el sitio | Completa | Menú, inicio y catálogo |
 | Mobile | Parcial | Probada con emulación. Falta en teléfonos reales |
 | Accesibilidad | Completa | axe WCAG 2.2 AA sin errores. Falta una prueba con lector de pantalla |
 | Rendimiento | Completa | Lighthouse mobile 99, LCP 1,9 s, CLS 0 |

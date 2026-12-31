@@ -1,6 +1,6 @@
 # Armá tu ramo: recursos y definiciones pendientes
 
-La página funciona, pero sigue oculta hasta completar esta lista. Las imágenes actuales son
+La página funciona, y está enlazada desde el sitio, con un aviso de "En preparación" hasta completar esta lista. Las imágenes actuales son
 provisorias: los recortes salen de fotos reales del catálogo; los papeles, la cinta, la tarjeta
 y los tallos están dibujados y no son fotos de los materiales de Tita.
 
@@ -67,4 +67,4 @@ abertura del frente forma una V que empieza un 10 % más arriba de ese punto.
 ## Para publicar
 
 1. Reemplazar las imágenes y confirmar los precios.
-2. Poner `bouquetBuilderPublished` en `true`. Eso agrega los accesos, el sitemap y la indexación.
+2. Poner `bouquetBuilderPublished` en `true`. Eso quita el aviso y suma el sitemap y la indexación.

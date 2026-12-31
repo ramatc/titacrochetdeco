@@ -2,7 +2,7 @@
  * Site-wide content and links. Edit copy here, not inside components.
  */
 import { bouquetPage } from "@/content/bouquet";
-import { bouquetBuilderPublished } from "@/data/bouquet";
+import { bouquetBuilderLinked } from "@/data/bouquet";
 import { siteUrl } from "@/lib/site-url";
 
 export const site = {
@@ -49,7 +49,7 @@ export const developer = { name: "ramatc", url: "https://ramatc.vercel.app/" } a
 export type NavItem = { label: string; href: string };
 
 /** The bouquet builder is linked only once it is launched. */
-const builderNav: NavItem[] = bouquetBuilderPublished
+const builderNav: NavItem[] = bouquetBuilderLinked
   ? [{ label: bouquetPage.navLabel, href: bouquetPage.path }]
   : [];
 

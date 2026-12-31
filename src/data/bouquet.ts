@@ -16,9 +16,13 @@ import type {
  * `provisional` must be replaced before launch (see docs/bouquet-assets.md).
  */
 
+/** Shows the links to the builder in the menu, home and catalog. */
+export const bouquetBuilderLinked: boolean = true;
+
 /**
- * Launch switch. While false the page works but is unlinked, `noindex` and
- * out of the sitemap. Turn it on once Tita approves images and prices.
+ * Launch switch. While false the page shows an "En preparación" note, is
+ * `noindex` and stays out of the sitemap. Turn it on once Tita approves
+ * images and prices.
  */
 export const bouquetBuilderPublished: boolean = false;
 

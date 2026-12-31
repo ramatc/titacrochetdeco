@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { bouquetPage } from "@/content/bouquet";
-import { bouquetBuilderPublished } from "@/data/bouquet";
+import { bouquetBuilderLinked } from "@/data/bouquet";
 
-/** Contextual link to the builder. Renders nothing until it is launched. */
+/** Contextual link to the builder. Renders nothing while links are off. */
 export function BouquetLink({ children, className = "" }: { children: ReactNode; className?: string }) {
-  if (!bouquetBuilderPublished) return null;
+  if (!bouquetBuilderLinked) return null;
   return (
     <p className={className}>
       {children}{" "}
