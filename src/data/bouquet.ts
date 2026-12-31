@@ -1,0 +1,223 @@
+import type {
+  Asset,
+  BouquetElement,
+  BouquetStyle,
+  CardOptions,
+  Preset,
+  Ribbon,
+  Wrap,
+} from "@/types/bouquet";
+
+/*
+ * Bouquet builder options — single source of truth.
+ *
+ * Only list what Tita makes. A `null` price is shown as "a confirmar" and is
+ * never added as zero. Images live in /public/images/ramo; the ones marked
+ * `provisional` must be replaced before launch (see docs/bouquet-assets.md).
+ */
+
+/**
+ * Launch switch. While false the page works but is unlinked, `noindex` and
+ * out of the sitemap. Turn it on once Tita approves images and prices.
+ */
+export const bouquetBuilderPublished: boolean = false;
+
+/** Limit of what the preview shows clearly, not a commercial rule. */
+export const maxPieces = 24;
+
+const image = (name: string, width: number, height: number): Asset => ({
+  src: `/images/ramo/${name}.webp`,
+  width,
+  height,
+  provisional: true,
+});
+
+const leaves = image("hojas", 480, 321);
+const tulipLeaf = image("hoja-tulipan", 123, 480);
+
+export const stemAsset = image("tallo", 28, 900);
+
+/** Unit prices without a product were given by the owner on 2026-10-11. */
+export const elements: BouquetElement[] = [
+  {
+    id: "girasol",
+    kind: "flower",
+    name: "Girasol",
+    price: 11000,
+    available: true,
+    habit: "face",
+    width: 235,
+    anchor: { x: 0.5, y: 0.5 },
+    foliage: { asset: leaves, width: 170, offset: 165 },
+    variants: [
+      { id: "amarillo", label: "Amarillo", singular: "girasol", plural: "girasoles", swatch: "#e2b007", available: true, asset: image("girasol", 474, 480) },
+    ],
+  },
+  {
+    id: "rosa",
+    kind: "flower",
+    name: "Rosa",
+    productSlug: "rosa-individual",
+    price: null,
+    available: true,
+    habit: "bud",
+    width: 152,
+    anchor: { x: 0.45, y: 0.92 },
+    foliage: { asset: leaves, width: 150, offset: 150 },
+    variants: [
+      { id: "roja", label: "Roja", singular: "rosa roja", plural: "rosas rojas", swatch: "#b3172b", available: true, asset: image("rosa-roja", 406, 480) },
+    ],
+  },
+  {
+    id: "margarita",
+    kind: "flower",
+    name: "Margarita",
+    price: 7000,
+    available: true,
+    habit: "face",
+    width: 190,
+    anchor: { x: 0.5, y: 0.5 },
+    foliage: { asset: leaves, width: 110, offset: 150 },
+    variants: [
+      { id: "blanca", label: "Blanca", singular: "margarita", plural: "margaritas", swatch: "#f4f2ee", available: true, asset: image("margarita", 456, 480) },
+    ],
+  },
+  {
+    id: "tulipan",
+    kind: "flower",
+    name: "Tulipán",
+    price: 8500,
+    available: true,
+    habit: "bud",
+    width: 142,
+    anchor: { x: 0.52, y: 0.94 },
+    foliage: { asset: tulipLeaf, width: 46, offset: 115, side: 30 },
+    variants: [
+      { id: "rojo", label: "Rojo", singular: "tulipán rojo", plural: "tulipanes rojos", swatch: "#b8322f", available: true, asset: image("tulipan-rojo", 480, 473) },
+      { id: "blanco", label: "Blanco", singular: "tulipán blanco", plural: "tulipanes blancos", swatch: "#f4f2ee", available: true, asset: image("tulipan-blanco", 396, 480) },
+      { id: "amarillo", label: "Amarillo", singular: "tulipán amarillo", plural: "tulipanes amarillos", swatch: "#ecd27a", available: true, asset: image("tulipan-amarillo", 426, 480) },
+      { id: "celeste", label: "Celeste", singular: "tulipán celeste", plural: "tulipanes celestes", swatch: "#9dbde2", available: true, asset: image("tulipan-celeste", 428, 480) },
+    ],
+  },
+  {
+    id: "lavanda",
+    kind: "flower",
+    name: "Lavanda",
+    price: 3000,
+    available: true,
+    habit: "spike",
+    width: 74,
+    anchor: { x: 0.35, y: 0.95 },
+    variants: [
+      { id: "violeta", label: "Violeta", singular: "lavanda", plural: "lavandas", swatch: "#5f4a9c", available: true, asset: image("lavanda", 162, 480) },
+    ],
+  },
+  {
+    id: "florcita",
+    kind: "flower",
+    name: "Florcita",
+    price: null,
+    available: true,
+    habit: "face",
+    width: 92,
+    layer: 60,
+    anchor: { x: 0.5, y: 0.5 },
+    variants: [
+      { id: "blanca", label: "Blanca", singular: "florcita blanca", plural: "florcitas blancas", swatch: "#f4f2ee", available: true, asset: image("florcita-blanca", 453, 480) },
+    ],
+  },
+  {
+    id: "flor-shrek",
+    kind: "flower",
+    name: "Flor Shrek",
+    productSlug: "girasol-sonriente",
+    price: null,
+    available: true,
+    habit: "bud",
+    width: 225,
+    anchor: { x: 0.5, y: 0.6 },
+    foliage: { asset: leaves, width: 165, offset: 160 },
+    variants: [
+      { id: "verde", label: "Verde y amarillo", singular: "Flor Shrek", plural: "Flores Shrek", swatch: "#8fae3a", available: true, asset: image("flor-shrek", 480, 462) },
+    ],
+  },
+  {
+    id: "pascal",
+    kind: "complement",
+    name: "Camaleón Pascal",
+    productSlug: "camaleon-pascal",
+    price: null,
+    available: true,
+    habit: "companion",
+    width: 215,
+    anchor: { x: 0.5, y: 0.5 },
+    max: 2,
+    variants: [
+      { id: "verde", label: "Verde", singular: "camaleón Pascal", plural: "camaleones Pascal", swatch: "#2f9a45", available: true, asset: image("pascal", 480, 267) },
+    ],
+  },
+];
+
+/** Redondo and silvestre are ready for the engine but await Tita's approval. */
+export const styles: BouquetStyle[] = [
+  { id: "clasico", name: "Clásico", description: "Natural y abierto", approved: true, spacing: 0.8, stretchX: 1.12, stretchY: 1, variation: 26 },
+  { id: "redondo", name: "Redondo", description: "Compacto y parejo", approved: false, spacing: 0.7, stretchX: 1, stretchY: 1, variation: 0 },
+  { id: "silvestre", name: "Silvestre", description: "Alturas variadas", approved: false, spacing: 0.88, stretchX: 1.05, stretchY: 1.25, variation: 80 },
+];
+
+export const defaultStyleId = "clasico" as const;
+
+export const wraps: Wrap[] = [
+  { id: "kraft", name: "Papel kraft", price: null, available: true, swatch: "#c49a6c", back: image("papel-kraft-atras", 1200, 1500), front: image("papel-kraft-frente", 1200, 1500) },
+  { id: "blanco", name: "Papel blanco", price: null, available: true, swatch: "#f0ece4", back: image("papel-blanco-atras", 1200, 1500), front: image("papel-blanco-frente", 1200, 1500) },
+  { id: "tul", name: "Tul blanco", price: null, available: true, swatch: "#faf9f7", back: image("tul-blanco-atras", 1200, 1500), front: image("tul-blanco-frente", 1200, 1500) },
+];
+
+export const ribbons: Ribbon[] = [
+  { id: "roja", name: "Cinta roja", price: null, available: true, swatch: "#ba1c24", asset: image("cinta-roja", 192, 108) },
+];
+
+/** Limits are provisional until Tita confirms the printed size. */
+export const cardOptions: CardOptions = {
+  price: null,
+  asset: image("tarjeta", 250, 250),
+  designs: [{ id: "clasica", name: "Clásica", available: true }],
+  limits: { recipient: 40, message: 180, lines: 6, signature: 40 },
+  printSize: null,
+};
+
+/** Starting points that reproduce bouquets already published in the catalog. */
+export const presets: Preset[] = [
+  {
+    id: "girasoles",
+    name: "Tres girasoles",
+    productSlug: "ramo-girasoles",
+    pieces: [{ elementId: "girasol", variantId: "amarillo", quantity: 3 }],
+    wrapId: "kraft",
+    ribbonId: null,
+  },
+  {
+    id: "rosas-y-girasoles",
+    name: "Rosas y girasoles",
+    productSlug: "ramo-rosas-y-margaritas",
+    pieces: [
+      { elementId: "girasol", variantId: "amarillo", quantity: 2 },
+      { elementId: "rosa", variantId: "roja", quantity: 3 },
+      { elementId: "florcita", variantId: "blanca", quantity: 3 },
+    ],
+    wrapId: "blanco",
+    ribbonId: "roja",
+  },
+  {
+    id: "tulipanes-y-lavandas",
+    name: "Tulipanes y lavandas",
+    productSlug: "ramo-personalizado",
+    pieces: [
+      { elementId: "tulipan", variantId: "rojo", quantity: 1 },
+      { elementId: "tulipan", variantId: "blanco", quantity: 1 },
+      { elementId: "lavanda", variantId: "violeta", quantity: 2 },
+    ],
+    wrapId: "tul",
+    ribbonId: null,
+  },
+];
