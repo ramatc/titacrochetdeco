@@ -4,6 +4,11 @@ La página funciona, pero sigue oculta hasta completar esta lista. Las imágenes
 provisorias: los recortes salen de fotos reales del catálogo; los papeles, la cinta, la tarjeta
 y los tallos están dibujados y no son fotos de los materiales de Tita.
 
+**Resumen de lo que falta:** 9 imágenes dibujadas para reemplazar por fotos (6 de papeles, cinta,
+tarjeta y tallo), 13 recortes provisorios para mejorar, 6 precios (florcita, tres papeles, cinta y
+tarjeta) y la medida de la tarjeta. El estado general está en
+[`bouquet-mvp-report.md`](bouquet-mvp-report.md).
+
 ## Cómo sacar las fotos
 
 - Una pieza por foto, de frente, en vertical y con la punta hacia arriba.
@@ -23,7 +28,7 @@ y los tallos están dibujados y no son fotos de los materiales de Tita.
 
 | Archivo | Origen actual | Qué falta |
 | --- | --- | --- |
-| `girasol` | Recorte de `girasoles-y-margaritas.jpg` | Foto propia: tiene restos de un pétalo vecino |
+| `girasol` | Recorte de `girasoles-y-margaritas.jpg` | Foto propia: tiene un pétalo retocado y restos de otro |
 | `rosa-roja` | Recorte de `hero-ramo.jpg` | Foto propia |
 | `margarita` | Recorte de `ramo-margarita-1.jpg` | Foto propia de mayor resolución |
 | `florcita-blanca` | Recorte de `hero-ramo.jpg` | Foto propia y nombre comercial |
@@ -56,6 +61,7 @@ abertura del frente forma una V que empieza un 10 % más arriba de ese punto.
 - **Cantidad máxima:** 24 piezas es el límite de la vista previa, no una regla comercial.
 - **Tarjeta:** medida impresa y margen (`printSize`). Hasta tenerlos no aparece "Imprimir
   dedicatoria". Los límites de texto (180 caracteres, 6 renglones) son provisorios.
+- **Tamaños:** confirmar las proporciones entre flores (`width`) y el máximo de 2 Pascal por ramo.
 - **Complementos:** solo está Pascal. Sumar los que se puedan incluir en un ramo.
 
 ## Para publicar

@@ -16,6 +16,7 @@ Branch: `main` (local commits, owner preference; no push until the user tests). 
 - S10 UX: two columns on desktop, mobile-first with compact sticky preview, expandable, bottom bar with price, safe areas, no horizontal overflow, keyboard, focus, reduced motion, text alternative.
 - S11 Polish: starter combinations, undo/redo, optional manual editing (select, move, recolor, remove, auto-tidy).
 - S12 No regressions in the existing catalog; lint and build pass.
+- S13 MVP validation sprint: verify every feature with real tests and classify it "como completa, parcial, pendiente o defectuosa"; visual audit at "360, 390, 768 y 1440 píxeles"; fix defects; commercial inventory; launch checklist. "No agregues funcionalidades nuevas fuera del alcance acordado." "No realices un rediseño integral."
 
 ## Tasks
 - [x] T1 (S2) Provisional transparent assets and `docs/bouquet-assets.md` — inline
@@ -24,6 +25,7 @@ Branch: `main` (local commits, owner preference; no push until the user tests). 
 - [x] T4 (S1, S5, S10) Route and UI — inline
 - [x] T5 (S7, S9, S11) PNG export, print, presets, undo/redo, manual editing — inline
 - [x] T6 (S1, S12) Navigation, SEO, browser checks — inline
+- [x] T7 (S13) MVP audit, fixes and `docs/bouquet-mvp-report.md` — inline
 
 ## Log
 - L1 2026-12-31, original request: the "TITA CROCHET — BOUQUET BUILDER" brief. Its binding strings are quoted in Specs. The user approved the plan with "Start the plan".
@@ -31,3 +33,6 @@ Branch: `main` (local commits, owner preference; no push until the user tests). 
 - L3 Wrap, ribbon and card costs are unknown, so they are "a confirmar". Card size is unknown.
 - L4 2026-12-31 Evidence: engine, pricing, storage, history and summary written test-first (38 tests). Headless Chrome run on desktop, 375 px and 320 px: presets, add/remove, drag, undo, card limits, PNG download, clipboard, reload, missing asset, export error, reset. With the launch switch temporarily on: header, mobile menu, catalog and personalizados links, sitemap, indexing, 90 mm test card printed as one page.
 - L5 The switch stays off. Pending owner input is listed in `docs/bouquet-assets.md`.
+- L6 2026-12-31, user: "MVP VALIDATION & POLISH" brief. "El objetivo de este sprint es dejar el personalizador estable, pulido y listo para producción."
+- L7 Manual moves are now stored as an offset (`dx`, `dy`) from the automatic position, which alone decides the framing. Saved bouquets stay compatible: the fields are optional. Evidence in `docs/bouquet-mvp-report.md`.
+- Risk: none (page unpublished; `InquiryButton` only gains an optional note, other callers unchanged).
