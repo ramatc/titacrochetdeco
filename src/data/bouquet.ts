@@ -83,23 +83,6 @@ export const elements: BouquetElement[] = [
     ],
   },
   {
-    id: "tulipan",
-    kind: "flower",
-    name: "Tulipán",
-    price: 8500,
-    available: true,
-    habit: "bud",
-    width: 142,
-    anchor: { x: 0.52, y: 0.94 },
-    foliage: { asset: tulipLeaf, width: 46, offset: 115, side: 30 },
-    variants: [
-      { id: "rojo", label: "Rojo", singular: "tulipán rojo", plural: "tulipanes rojos", swatch: "#b8322f", available: true, asset: image("tulipan-rojo", 480, 473) },
-      { id: "blanco", label: "Blanco", singular: "tulipán blanco", plural: "tulipanes blancos", swatch: "#f4f2ee", available: true, asset: image("tulipan-blanco", 396, 480) },
-      { id: "amarillo", label: "Amarillo", singular: "tulipán amarillo", plural: "tulipanes amarillos", swatch: "#ecd27a", available: true, asset: image("tulipan-amarillo", 426, 480) },
-      { id: "celeste", label: "Celeste", singular: "tulipán celeste", plural: "tulipanes celestes", swatch: "#9dbde2", available: true, asset: image("tulipan-celeste", 428, 480) },
-    ],
-  },
-  {
     id: "lavanda",
     kind: "flower",
     name: "Lavanda",
@@ -139,6 +122,24 @@ export const elements: BouquetElement[] = [
     foliage: { asset: leaves, width: 165, offset: 160 },
     variants: [
       { id: "verde", label: "Verde y amarillo", singular: "Flor Shrek", plural: "Flores Shrek", swatch: "#8fae3a", available: true, asset: image("flor-shrek", 480, 462) },
+    ],
+  },
+  // Last flower: its color picker would leave a gap under its neighbors.
+  {
+    id: "tulipan",
+    kind: "flower",
+    name: "Tulipán",
+    price: 8500,
+    available: true,
+    habit: "bud",
+    width: 142,
+    anchor: { x: 0.52, y: 0.94 },
+    foliage: { asset: tulipLeaf, width: 46, offset: 115, side: 30 },
+    variants: [
+      { id: "rojo", label: "Rojo", singular: "tulipán rojo", plural: "tulipanes rojos", swatch: "#b8322f", available: true, asset: image("tulipan-rojo", 480, 473) },
+      { id: "blanco", label: "Blanco", singular: "tulipán blanco", plural: "tulipanes blancos", swatch: "#f4f2ee", available: true, asset: image("tulipan-blanco", 396, 480) },
+      { id: "amarillo", label: "Amarillo", singular: "tulipán amarillo", plural: "tulipanes amarillos", swatch: "#ecd27a", available: true, asset: image("tulipan-amarillo", 426, 480) },
+      { id: "celeste", label: "Celeste", singular: "tulipán celeste", plural: "tulipanes celestes", swatch: "#9dbde2", available: true, asset: image("tulipan-celeste", 428, 480) },
     ],
   },
   {

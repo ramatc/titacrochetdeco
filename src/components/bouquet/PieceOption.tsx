@@ -46,8 +46,25 @@ export function PieceOption({ element, config, onUpdate }: PieceOptionProps) {
         {price === null ? "Precio a confirmar" : `${formatAmount(price)} c/u`}
       </p>
 
+      <div className="pt-3">
+        {!available ? (
+          <p className="flex min-h-11 items-center text-[0.8125rem] text-ink-soft">No disponible por ahora</p>
+        ) : !compatible ? (
+          <p className="flex min-h-11 items-center text-[0.8125rem] text-ink-soft">No va con este estilo</p>
+        ) : (
+          <QuantityStepper
+            label={variant.singular}
+            quantity={quantity}
+            canAdd={canAdd(config, element.id, variantId)}
+            onAdd={() => onUpdate((current) => addPiece(current, element.id, variantId))}
+            onRemove={() => onUpdate((current) => removeLast(current, element.id, variantId))}
+          />
+        )}
+      </div>
+
+      {/* After the stepper, so quantities line up across the row. */}
       {element.variants.length > 1 && (
-        <fieldset className="mt-2">
+        <fieldset className="mt-3">
           <legend className="text-xs text-ink-soft">
             Color: <span className="text-ink">{variant.label.toLowerCase()}</span>
           </legend>
@@ -73,28 +90,12 @@ export function PieceOption({ element, config, onUpdate }: PieceOptionProps) {
           </div>
         </fieldset>
       )}
-
-      <div className="mt-auto pt-3">
-        {!available ? (
-          <p className="flex min-h-11 items-center text-[0.8125rem] text-ink-soft">No disponible por ahora</p>
-        ) : !compatible ? (
-          <p className="flex min-h-11 items-center text-[0.8125rem] text-ink-soft">No va con este estilo</p>
-        ) : (
-          <QuantityStepper
-            label={variant.singular}
-            quantity={quantity}
-            canAdd={canAdd(config, element.id, variantId)}
-            onAdd={() => onUpdate((current) => addPiece(current, element.id, variantId))}
-            onRemove={() => onUpdate((current) => removeLast(current, element.id, variantId))}
-          />
-        )}
-        {others.length > 0 && (
-          <p className="mt-2 text-xs text-ink-soft">
-            También:{" "}
-            {others.map((option) => `${countOf(config, element.id, option.id)} ${option.label.toLowerCase()}`).join(", ")}
-          </p>
-        )}
-      </div>
+      {others.length > 0 && (
+        <p className="mt-2 text-xs text-ink-soft">
+          También:{" "}
+          {others.map((option) => `${countOf(config, element.id, option.id)} ${option.label.toLowerCase()}`).join(", ")}
+        </p>
+      )}
     </li>
   );
 }
