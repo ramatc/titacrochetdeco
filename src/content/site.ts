@@ -1,6 +1,8 @@
 /*
  * Site-wide content and links. Edit copy here, not inside components.
  */
+import { bouquetPage } from "@/content/bouquet";
+import { bouquetBuilderPublished } from "@/data/bouquet";
 import { siteUrl } from "@/lib/site-url";
 
 export const site = {
@@ -43,9 +45,15 @@ export const instagram = {
 
 export type NavItem = { label: string; href: string };
 
+/** The bouquet builder is linked only once it is launched. */
+const builderNav: NavItem[] = bouquetBuilderPublished
+  ? [{ label: bouquetPage.navLabel, href: bouquetPage.path }]
+  : [];
+
 export const mainNav: NavItem[] = [
   { label: "Catálogo", href: "/catalogo" },
   { label: "Ramos y Flores", href: "/catalogo/ramos-y-flores" },
+  ...builderNav,
   { label: "Amigurumis", href: "/catalogo/amigurumis" },
   { label: "Baby", href: "/catalogo/baby" },
   { label: "Combos", href: "/catalogo/combos" },
@@ -56,6 +64,7 @@ export const mainNav: NavItem[] = [
 export const footerNav: NavItem[] = [
   { label: "Catálogo", href: "/catalogo" },
   { label: "Ramos y Flores", href: "/catalogo/ramos-y-flores" },
+  ...builderNav,
   { label: "Amigurumis", href: "/catalogo/amigurumis" },
   { label: "Personalizados", href: "/catalogo/personalizados" },
   { label: "Preguntas frecuentes", href: "/#preguntas-frecuentes" },

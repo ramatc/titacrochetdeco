@@ -1,3 +1,4 @@
+import { BouquetLink } from "@/components/bouquet/BouquetLink";
 import { customSection } from "@/content/home";
 import { InquiryButton } from "@/components/InquiryButton";
 import { BLOB_ROSE, BLOB_SAGE, Blob } from "@/components/ui/Blob";
@@ -55,6 +56,7 @@ export function CustomOrderSection() {
           <InquiryButton message={customSection.message} className="mt-10">
             {customSection.cta}
           </InquiryButton>
+          <BouquetLink className="mt-2 text-sm text-ink-soft">¿Pensás en flores?</BouquetLink>
         </Reveal>
       </div>
     </section>

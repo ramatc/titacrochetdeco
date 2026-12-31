@@ -148,6 +148,97 @@
     text-decoration-color: currentColor;
   }
 
+  /*
+   * Bouquet builder. The stage is a size container, so every sprite is placed
+   * in `cqw` and keeps its proportions at any preview size.
+   */
+  .bouquet-stage {
+    aspect-ratio: 4 / 5;
+    max-width: 100%;
+    container-type: size;
+  }
+
+  .bouquet-sprite {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition:
+      transform 450ms var(--ease-soft),
+      width 450ms var(--ease-soft),
+      height 450ms var(--ease-soft),
+      opacity 300ms ease-out;
+  }
+
+  @starting-style {
+    .bouquet-sprite {
+      opacity: 0;
+    }
+  }
+
+  .bouquet-sprite[data-role="piece"],
+  .bouquet-sprite[data-role="card"] {
+    filter: drop-shadow(0 0.5cqw 0.7cqw rgb(38 35 31 / 0.32));
+  }
+
+  .bouquet-sprite[data-selected] {
+    filter: drop-shadow(0 0 1px var(--color-moss)) drop-shadow(0 0 0.8cqw var(--color-moss));
+  }
+
+  .bouquet-sprite[data-moving] {
+    transition: none;
+  }
+
+  .bouquet-stage-empty .bouquet-sprite {
+    opacity: 0.28;
+  }
+
+  /* Radio card: the ring is drawn by the label, focus included */
+  .choice {
+    display: block;
+    border: 1px solid var(--color-line-control);
+    transition: border-color 300ms var(--ease-soft);
+  }
+
+  .choice:has(:checked) {
+    border-color: var(--color-moss);
+    box-shadow: inset 0 0 0 1px var(--color-moss);
+  }
+
+  .choice:has(:focus-visible),
+  .swatch:has(:focus-visible) {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
+  }
+
+  .swatch {
+    display: inline-flex;
+    width: 2.375rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .swatch > [aria-hidden] {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--color-line-control);
+    border-radius: 999px;
+  }
+
+  .swatch:has(:checked) > [aria-hidden],
+  .swatch[aria-pressed="true"] > [aria-hidden] {
+    box-shadow:
+      0 0 0 2px var(--color-cream),
+      0 0 0 3.5px var(--color-ink);
+  }
+
+  .swatch:has(:disabled),
+  .swatch:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }

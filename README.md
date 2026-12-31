@@ -10,6 +10,7 @@ npm install
 npm run dev     # http://localhost:3000
 npm run build   # production build
 npm run lint
+npm test        # bouquet builder logic
 ```
 
 ## Editing content
@@ -21,6 +22,7 @@ npm run lint
 | Home copy (hero, editorial, about, how to order) | `src/content/home.ts` |
 | Links, Instagram, location, SEO defaults | `src/content/site.ts` |
 | Instagram section photos | `src/data/instagram.ts` |
+| Bouquet builder: flowers, wraps, complements, card, launch switch | `src/data/bouquet.ts` |
 
 > Prices in `src/data/products.ts` are **example values**. Review them before launch.
 
@@ -45,6 +47,13 @@ Set `site.isotype` in `src/content/site.ts` to the rabbit isotype file
 Instagram does not support pre-filled DM text through a URL. "Consultar" buttons copy
 a ready-made message (product name, price and link) to the clipboard and open
 `https://ig.me/m/titacrochetdeco`. The logic lives in `src/lib/inquiry.ts`.
+
+### Bouquet builder
+
+`/arma-tu-ramo` is unlinked and `noindex` until `bouquetBuilderPublished` is `true` in
+`src/data/bouquet.ts`. To add a flower, add its image to `public/images/ramo/` and an entry
+to `elements`; the engine in `src/lib/bouquet/` needs no changes. Pending images, prices and
+decisions are listed in [`docs/bouquet-assets.md`](docs/bouquet-assets.md).
 
 ## Structure
 

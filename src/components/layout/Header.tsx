@@ -24,7 +24,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-[clamp(1rem,calc(1rem+(100vw-64rem)/8),2rem)] whitespace-nowrap">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link

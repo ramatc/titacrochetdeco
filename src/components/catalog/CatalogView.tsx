@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCategories } from "@/lib/catalog";
 import type { BreadcrumbItem } from "@/lib/structured-data";
+import { BouquetLink } from "@/components/bouquet/BouquetLink";
 import { pillClasses } from "@/components/ui/Pill";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -35,6 +36,9 @@ export function CatalogView({ title, lead, products, breadcrumbs, current }: Cat
         <Breadcrumbs items={breadcrumbs} />
         <h1 className="display mt-8 text-[3rem] md:text-[4.5rem]">{title}</h1>
         <p className="mt-5 text-[0.9375rem] leading-relaxed text-ink-soft">{lead}</p>
+        {current?.slug === "ramos-y-flores" && (
+          <BouquetLink className="mt-4 text-[0.9375rem] text-ink-soft">¿Querés combinar tus flores?</BouquetLink>
+        )}
       </header>
 
       <nav
