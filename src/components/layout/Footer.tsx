@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerNav, instagram, site } from "@/content/site";
+import { developer, footerNav, instagram, site } from "@/content/site";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 export function Footer() {
@@ -52,8 +52,14 @@ export function Footer() {
           </a>
         </address>
       </div>
-      <div className="page-container border-t border-line py-6 text-xs text-ink-soft">
-        © {site.name} · Hecho a mano en Argentina
+      <div className="page-container border-t border-line flex flex-wrap gap-x-1.5 gap-y-2 py-6 text-xs text-ink-soft">
+        <span>© {site.name} · Hecho a mano en Argentina.</span>
+        <span>
+          Desarrollado por{" "}
+          <a href={developer.url} target="_blank" rel="noopener noreferrer" className="link-inline font-semibold text-ink">
+            {developer.name}
+          </a>
+        </span>
       </div>
     </footer>
   );

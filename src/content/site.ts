@@ -43,6 +43,9 @@ export const instagram = {
   directUrl: "https://ig.me/m/titacrochetdeco",
 } as const;
 
+/** Site credit shown in the footer. */
+export const developer = { name: "ramatc", url: "https://ramatc.vercel.app/" } as const;
+
 export type NavItem = { label: string; href: string };
 
 /** The bouquet builder is linked only once it is launched. */
