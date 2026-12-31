@@ -11,6 +11,8 @@ type InquiryButtonProps = {
   children: ReactNode;
   variant?: "primary" | "secondary";
   className?: string;
+  /** Shown when the browser blocks copying, e.g. inside another app. */
+  copyFailedNote?: string;
 };
 
 /**
@@ -22,12 +24,15 @@ export function InquiryButton({
   children,
   variant = "primary",
   className = "",
+  copyFailedNote = "",
 }: InquiryButtonProps) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<boolean | null>(null);
 
   const handleClick = () => {
+    // The clipboard is missing in some in-app browsers.
+    if (!navigator.clipboard) return setCopied(false);
     navigator.clipboard
-      ?.writeText(message)
+      .writeText(message)
       .then(() => setCopied(true))
       .catch(() => setCopied(false));
   };
@@ -45,7 +50,8 @@ export function InquiryButton({
         {children}
       </a>
       <p aria-live="polite" className="mt-3 min-h-5 text-xs text-ink-soft">
-        {copied ? "Copiamos tu mensaje: pegalo en el chat de Instagram." : ""}
+        {copied === true && "Copiamos tu mensaje: pegalo en el chat de Instagram."}
+        {copied === false && copyFailedNote}
       </p>
     </div>
   );

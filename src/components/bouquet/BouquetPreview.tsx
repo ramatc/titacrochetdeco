@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { STAGE } from "@/lib/bouquet/layout";
 import type { Sprite } from "@/types/bouquet";
 
@@ -17,16 +17,25 @@ type BouquetPreviewProps = {
 };
 
 const DRAG_THRESHOLD = 6;
+/** Distance of one arrow key press, in stage units. */
+const KEY_STEP = 20;
+const arrows: Record<string, [number, number]> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
 
 /**
- * Draws the composition as positioned layers. Pieces can be picked and
- * dragged with a pointer; that is an extra, every action also exists as a
- * regular control in the steps.
+ * Draws the composition as positioned layers. Pieces can be picked and moved
+ * by dragging or with the keyboard: they share one tab stop, arrows walk
+ * through them, Enter picks one and then arrows move it.
  */
 export function BouquetPreview({ sprites, description, selectedId = null, onSelect, onMove, className = "" }: BouquetPreviewProps) {
   const stage = useRef<HTMLDivElement>(null);
   const gesture = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
   const [drag, setDrag] = useState<{ id: number; dx: number; dy: number } | null>(null);
+  const [focusedId, setFocusedId] = useState<number | null>(null);
   const [failed, setFailed] = useState<string[]>([]);
 
   const offset = (event: PointerEvent) => {
@@ -67,10 +76,33 @@ export function BouquetPreview({ sprites, description, selectedId = null, onSele
     },
   });
 
+  // Stable DOM order: changing depth only changes z-index, so focus is kept
+  // and no layer fades in again.
+  const layers = sprites.map((sprite, depth) => ({ sprite, depth })).sort((a, b) => (a.sprite.itemId ?? 0) - (b.sprite.itemId ?? 0));
+  const ids = layers.flatMap(({ sprite }) => sprite.itemId ?? []);
+  const tabStop = ids.find((id) => id === (selectedId ?? focusedId)) ?? ids[0];
+
+  const onKeyDown = (id: number) => (event: KeyboardEvent<HTMLDivElement>) => {
+    const arrow = arrows[event.key];
+    if (event.key === "Enter" || event.key === " ") onSelect?.(selectedId === id ? null : id);
+    else if (event.key === "Escape" && selectedId !== null) onSelect?.(null);
+    else if (arrow && selectedId === id) onMove?.(id, arrow[0] * KEY_STEP, arrow[1] * KEY_STEP);
+    else if (arrow) {
+      const next = ids[(ids.indexOf(id) + arrow[0] + arrow[1] + ids.length) % ids.length];
+      stage.current?.querySelector<HTMLElement>(`[data-item="${next}"]`)?.focus();
+    } else return;
+    event.preventDefault();
+  };
+
   return (
-    <div className={`bouquet-stage relative overflow-hidden ${className}`} ref={stage}>
+    <div
+      className={`bouquet-stage relative isolate overflow-hidden ${className}`}
+      ref={stage}
+      role={onSelect && "group"}
+      aria-label={onSelect && "Piezas del ramo. Con el teclado: flechas para recorrerlas, Enter para elegir una y flechas para moverla."}
+    >
       <p role="img" aria-label={description} className="absolute inset-0" />
-      {sprites.map((sprite) => {
+      {layers.map(({ sprite, depth }) => {
         const { asset, itemId } = sprite;
         const interactive = itemId !== undefined && onSelect !== undefined;
         const moving = drag !== null && drag.id === itemId;
@@ -80,18 +112,30 @@ export function BouquetPreview({ sprites, description, selectedId = null, onSele
         return (
           <div
             key={sprite.key}
-            aria-hidden="true"
+            aria-hidden={!interactive || undefined}
             data-role={sprite.role}
             data-selected={(interactive && selectedId === itemId) || undefined}
             data-moving={moving || undefined}
             className={`bouquet-sprite ${interactive ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
             style={{
+              zIndex: depth,
               width: `${(sprite.width / STAGE.width) * 100}cqw`,
               height: `${(sprite.height / STAGE.width) * 100}cqw`,
               transform: `translate(${(x / STAGE.width) * 100}cqw, ${(y / STAGE.width) * 100}cqw) translate(-50%, -50%) rotate(${sprite.rotation}deg)`,
               touchAction: interactive && selectedId === itemId ? "none" : undefined,
             }}
-            {...(interactive ? pieceHandlers(itemId) : {})}
+            {...(interactive
+              ? {
+                  role: "button",
+                  "data-item": itemId,
+                  "aria-label": sprite.label,
+                  "aria-pressed": selectedId === itemId,
+                  tabIndex: itemId === tabStop ? 0 : -1,
+                  onFocus: () => setFocusedId(itemId),
+                  onKeyDown: onKeyDown(itemId),
+                  ...pieceHandlers(itemId),
+                }
+              : {})}
           >
             {missing ? (
               <span className="flex size-full items-center justify-center border border-dashed border-line-control bg-linen/80 p-1 text-center text-[0.625rem] leading-tight text-ink-soft">

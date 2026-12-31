@@ -82,9 +82,12 @@ export function SummaryStep({ config, sprites }: { config: BouquetConfig; sprite
         </section>
       )}
 
-      <InquiryButton message={message} className="mt-8">
-        {bouquetPage.cta}
-      </InquiryButton>
+      {/* On phones it stays in reach while the list is longer than the screen. */}
+      <div className="sticky bottom-0 z-20 -mx-gutter mt-6 bg-cream px-gutter pt-3 md:mx-0 md:px-0 lg:static lg:mt-8 lg:pt-0">
+        <InquiryButton message={message} copyFailedNote="No pudimos copiar. Abrí “Ver el mensaje” y copialo a mano.">
+          {bouquetPage.cta}
+        </InquiryButton>
+      </div>
       <p className="text-xs leading-relaxed text-ink-soft">
         Copiamos el resumen y abrimos Instagram: solo tenés que pegarlo en el chat. Si querés, sumá la imagen de tu diseño.
       </p>
