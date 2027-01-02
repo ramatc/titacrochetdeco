@@ -11,6 +11,12 @@ import type { FreePattern, Pattern } from "@/types/pattern";
  */
 export const patternsPublished = false;
 
+/**
+ * Sale switch. While `false`, a published section only lists the free patterns;
+ * the ones for sale can still be opened by their address to test a purchase.
+ */
+export const patternSalesOpen = false;
+
 /** For sale, with the PDF in the private Blob store. Do not change the slug of a sold pattern: pending deliveries look it up here. */
 export const patterns: Pattern[] = [
   {

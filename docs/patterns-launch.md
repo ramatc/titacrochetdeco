@@ -2,7 +2,10 @@
 
 Patterns are sold at `/patrones` with Mercado Pago and delivered by email as a PDF.
 Free patterns are listed on the same page and downloaded directly.
-The section stays unlinked and `noindex` until `patternsPublished` is `true` in `src/data/patterns.ts`.
+Two switches in `src/data/patterns.ts` control the launch:
+
+- `patternsPublished` links the section and shows the free patterns.
+- `patternSalesOpen` lists the patterns for sale. Before that, they can only be opened by their address, for testing.
 
 ## Free patterns
 
@@ -10,7 +13,7 @@ They need no credentials, so they can be launched before the paid ones:
 
 1. Copy the PDF to `public/patrones-gratis/`, e.g. `corazon.pdf`, and its photo to `public/images/patrones/`.
 2. Add an entry to `freePatterns` in `src/data/patterns.ts`, with `file: "/patrones-gratis/corazon.pdf"`.
-3. Set `patternsPublished` to `true`. The paid section is hidden while it has no real patterns.
+3. Set `patternsPublished` to `true`. The sale can stay closed.
 
 ## How a sale works
 
@@ -76,7 +79,7 @@ Do not change the slug of a pattern that was already sold, or delete its entry, 
 - [ ] The email arrives, with the PDF, and is not in spam.
 - [ ] In Mercado Pago, the notification shows a 200 answer.
 - [ ] Switch to the production credentials, token and webhook secret, and repeat with a real payment.
-- [ ] Load the real patterns, then set `patternsPublished` to `true`. The test pattern disappears by itself.
+- [ ] Load the real patterns, then set `patternsPublished` and `patternSalesOpen` to `true`. The test pattern disappears by itself.
 
 ## If a buyer did not get the email
 

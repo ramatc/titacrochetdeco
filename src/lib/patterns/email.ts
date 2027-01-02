@@ -32,5 +32,8 @@ export async function sendPatternEmail({ paymentId, to, pattern, pdf }: PatternE
       attachments: [{ filename: `${pattern.slug}.pdf`, content: pdf.toString("base64") }],
     }),
   });
-  if (!response.ok) throw new Error(`Resend answered ${response.status}`);
+  if (!response.ok) {
+    const reason = (await response.text()).slice(0, 300);
+    throw new Error(`Resend answered ${response.status}: ${reason}`);
+  }
 }

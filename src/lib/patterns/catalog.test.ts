@@ -3,10 +3,11 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { freePatterns, patterns } from "@/data/patterns";
 
-async function catalogWith(patternsPublished: boolean) {
+async function catalogWith(patternsPublished: boolean, patternSalesOpen = patternsPublished) {
   vi.resetModules();
   vi.doMock("@/data/patterns", () => ({
     patternsPublished,
+    patternSalesOpen,
     patterns: [{ slug: "a" }, { slug: "a-draft", draft: true }],
     freePatterns: [{ slug: "b" }, { slug: "b-draft", draft: true }],
   }));
@@ -24,6 +25,18 @@ describe("pattern catalog", () => {
     const after = await catalogWith(true);
     expect(after.getPatterns().map((p) => p.slug)).toEqual(["a"]);
     expect(after.getFreePatterns().map((p) => p.slug)).toEqual(["b"]);
+  });
+
+  it("can launch the free patterns while the sale is still being tested", async () => {
+    const catalog = await catalogWith(true, false);
+    expect(catalog.getFreePatterns().map((p) => p.slug)).toEqual(["b"]);
+    expect(catalog.getListedPatterns()).toEqual([]);
+    expect(catalog.getPattern("a-draft")).toBeDefined();
+  });
+
+  it("lists the patterns for sale before launch and once the sale is open", async () => {
+    expect((await catalogWith(false)).getListedPatterns().map((p) => p.slug)).toEqual(["a", "a-draft"]);
+    expect((await catalogWith(true)).getListedPatterns().map((p) => p.slug)).toEqual(["a"]);
   });
 
   it("never offers a free pattern for sale", async () => {

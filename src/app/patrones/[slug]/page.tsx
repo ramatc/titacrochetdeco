@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { patternsPage } from "@/content/patterns";
-import { patterns, patternsPublished } from "@/data/patterns";
+import { patterns, patternSalesOpen, patternsPublished } from "@/data/patterns";
 import { formatAmount } from "@/lib/format";
 import { getPattern } from "@/lib/patterns/catalog";
 import { hiddenUntil, pageMetadata } from "@/lib/seo";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/patrones/[slug]">
       path: `${patternsPage.path}/${pattern.slug}`,
       image: pattern.images[0],
     }),
-    ...hiddenUntil(patternsPublished),
+    ...hiddenUntil(patternsPublished && patternSalesOpen),
   };
 }
 

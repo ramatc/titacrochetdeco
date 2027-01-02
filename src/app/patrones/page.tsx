@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { patternsPage } from "@/content/patterns";
 import { patternsPublished } from "@/data/patterns";
-import { getFreePatterns, getPatterns } from "@/lib/patterns/catalog";
+import { getFreePatterns, getListedPatterns } from "@/lib/patterns/catalog";
 import { hiddenUntil, pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLdGraph } from "@/lib/structured-data";
 import { FreePatternCard } from "@/components/patterns/FreePatternCard";
@@ -28,7 +28,7 @@ const gridClasses =
   "mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6 md:gap-y-16 xl:grid-cols-4";
 
 export default function PatternsPage() {
-  const patterns = getPatterns();
+  const patterns = getListedPatterns();
   const freePatterns = getFreePatterns();
 
   return (

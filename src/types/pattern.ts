@@ -12,7 +12,7 @@ type PatternBase = {
   /** Size of the finished piece, e.g. "20 cm de alto aprox." */
   finishedSize?: string;
   pages?: number;
-  /** Test entry: disappears from the site once `patternsPublished` is on. */
+  /** Test entry: disappears once its switch is on (`patternsPublished` if free, `patternSalesOpen` if sold). */
   draft?: boolean;
 };
 

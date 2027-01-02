@@ -7,6 +7,9 @@ import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { MobileMenu } from "./MobileMenu";
 
+/** With more entries than this, the menu needs the room of the Instagram label below xl. */
+const isMenuCrowded = mainNav.length > 8;
+
 export function Header() {
   const pathname = usePathname();
 
@@ -48,8 +51,7 @@ export function Header() {
             className="hidden min-h-11 items-center gap-2 text-[0.8125rem] tracking-[0.03em] text-ink lg:inline-flex"
           >
             <InstagramIcon />
-            {/* Icon only until xl: the full menu needs the room. */}
-            <span className="link-underline hidden xl:inline">Instagram</span>
+            <span className={`link-underline ${isMenuCrowded ? "hidden xl:inline" : ""}`}>Instagram</span>
           </a>
           <MobileMenu pathname={pathname} />
         </div>

@@ -5,7 +5,7 @@ export const patternsPage = {
   navLabel: "Patrones",
   metaTitle: "Patrones de crochet en PDF",
   metaDescription:
-    "Patrones de crochet en PDF de Tita Crochet, gratis y pagos. Descargá los gratuitos al instante o recibí en tu mail el que elijas comprar.",
+    "Patrones de crochet en PDF de Tita Crochet. Elegí el tuyo según tu nivel y empezá a tejer con instrucciones paso a paso.",
   title: "Patrones",
   lead: "Instrucciones en PDF para tejer con tus propias manos.",
   previewNote: "Sección en preparación: todavía no está publicada.",

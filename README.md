@@ -62,7 +62,7 @@ decisions are listed in [`docs/bouquet-assets.md`](docs/bouquet-assets.md).
 
 `/patrones` offers free patterns to download, and sells others with Mercado Pago: the PDF is emailed
 once the payment is approved.
-It stays unlinked and `noindex` until `patternsPublished` is `true` in `src/data/patterns.ts`.
+Two switches in `src/data/patterns.ts` launch the section (`patternsPublished`) and the sale (`patternSalesOpen`).
 Setup, environment variables and launch checklist: [`docs/patterns-launch.md`](docs/patterns-launch.md).
 
 ## Structure
