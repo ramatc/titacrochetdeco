@@ -5,6 +5,7 @@ import { getCategories, getProducts } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { jsonLdGraph, organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { Hero } from "@/components/home/Hero";
+import { SeasonalSection } from "@/components/home/SeasonalSection";
 import { CategoryNavigation } from "@/components/home/CategoryNavigation";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { EditorialSection } from "@/components/home/EditorialSection";
@@ -29,6 +30,7 @@ export default function HomePage() {
     <>
       <JsonLd data={jsonLdGraph(organizationSchema(), websiteSchema())} />
       <Hero />
+      <SeasonalSection />
       <CategoryNavigation />
       <FeaturedProducts />
       <EditorialSection />
