@@ -4,11 +4,11 @@ import { Expand, Redo2, Undo2, X } from "lucide-react";
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/Button";
 import { pillClasses } from "@/components/ui/Pill";
-import { bouquetBuilderPublished, maxPieces, presets, ribbons, styles, wraps } from "@/data/bouquet";
+import { bouquetBuilderPublished, maxPieces, presets, ribbons, styles } from "@/data/bouquet";
 import { applyPreset, isEmpty, emptyConfig, moveItem, recolorItem, removeItem, setStyle, tidy } from "@/lib/bouquet/config";
 import { bouquetReducer, initialState } from "@/lib/bouquet/history";
 import { compose } from "@/lib/bouquet/layout";
-import { getElement, getVariant } from "@/lib/bouquet/options";
+import { getElement, getRibbon, getVariant, getWrap } from "@/lib/bouquet/options";
 import { estimate } from "@/lib/bouquet/pricing";
 import { elementsOf, restore, serialize, STORAGE_KEY } from "@/lib/bouquet/storage";
 import { describeBouquet } from "@/lib/bouquet/summary";
@@ -22,7 +22,7 @@ import { SummaryStep } from "./SummaryStep";
 
 const steps = [
   { id: "flores", label: "Flores", title: "Elegí las flores" },
-  { id: "envoltorio", label: "Envoltorio", title: "Elegí el envoltorio" },
+  { id: "envoltorio", label: "Envoltorio", title: "Elegí la cinta" },
   { id: "complementos", label: "Complementos", title: "Sumá un detalle" },
   { id: "tarjeta", label: "Tarjeta", title: "Escribí una dedicatoria" },
   { id: "resumen", label: "Resumen", title: "Tu ramo" },
@@ -32,7 +32,7 @@ const iconButton =
   "inline-flex size-11 items-center justify-center rounded-full border border-line-control bg-cream text-ink transition-colors duration-300 not-aria-disabled:hover:border-ink aria-disabled:cursor-default aria-disabled:border-line aria-disabled:text-line-control";
 
 const swatchSample = (color: string) => (
-  <span aria-hidden="true" className="block h-20 border-b border-line" style={{ backgroundColor: color }} />
+  <span aria-hidden="true" className="block h-12 border-b border-line" style={{ backgroundColor: color }} />
 );
 
 /** `children` is the server-rendered page heading. */
@@ -300,26 +300,12 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
 
           {step.id === "envoltorio" && (
             <div className="flex flex-col gap-8">
-              <fieldset>
-                <legend className="text-sm">Papel</legend>
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {wraps.map((wrap) => (
-                    <Choice
-                      key={wrap.id}
-                      name="wrap"
-                      label={wrap.name}
-                      price={wrap.price}
-                      disabled={!wrap.available}
-                      checked={config.wrapId === wrap.id}
-                      sample={swatchSample(wrap.swatch)}
-                      onSelect={() => update((current) => ({ ...current, wrapId: wrap.id }))}
-                    />
-                  ))}
-                </div>
-              </fieldset>
+              <p className="text-sm text-ink-soft">
+                Todos los ramos van envueltos en {getWrap(config.wrapId)?.name.toLowerCase()}. Elegí el color de la cinta, o dejalo sin cinta.
+              </p>
               <fieldset>
                 <legend className="text-sm">Cinta</legend>
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4">
                   <Choice
                     name="ribbon"
                     label="Sin cinta"
@@ -331,8 +317,8 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
                     <Choice
                       key={ribbon.id}
                       name="ribbon"
-                      label={ribbon.name}
-                      price={ribbon.price}
+                      label={ribbon.label}
+                      price={ribbon.price ?? undefined}
                       disabled={!ribbon.available}
                       checked={config.ribbonId === ribbon.id}
                       sample={swatchSample(ribbon.swatch)}
@@ -340,6 +326,9 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
                     />
                   ))}
                 </div>
+                {getRibbon(config.ribbonId)?.price === null && (
+                  <p className="mt-3 text-xs text-ink-soft">Costo de la cinta a confirmar.</p>
+                )}
               </fieldset>
             </div>
           )}

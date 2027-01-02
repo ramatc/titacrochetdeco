@@ -172,14 +172,34 @@ export const styles: BouquetStyle[] = [
 
 export const defaultStyleId = "clasico" as const;
 
+/** Tita only wraps in kraft paper. */
 export const wraps: Wrap[] = [
   { id: "kraft", name: "Papel kraft", price: null, available: true, swatch: "#c49a6c", back: image("papel-kraft-atras", 1200, 1500), front: image("papel-kraft-frente", 1200, 1500) },
-  { id: "blanco", name: "Papel blanco", price: null, available: true, swatch: "#f0ece4", back: image("papel-blanco-atras", 1200, 1500), front: image("papel-blanco-frente", 1200, 1500) },
-  { id: "tul", name: "Tul blanco", price: null, available: true, swatch: "#faf9f7", back: image("tul-blanco-atras", 1200, 1500), front: image("tul-blanco-frente", 1200, 1500) },
 ];
 
+const ribbon = (id: string, label: string, swatch: string): Ribbon => ({
+  id,
+  label,
+  name: `Cinta ${label.toLowerCase()}`,
+  price: null,
+  available: true,
+  swatch,
+  asset: image(`cinta-${id}`, 192, 108),
+});
+
 export const ribbons: Ribbon[] = [
-  { id: "roja", name: "Cinta roja", price: null, available: true, swatch: "#ba1c24", asset: image("cinta-roja", 192, 108) },
+  ribbon("roja", "Roja", "#ba1c24"),
+  ribbon("bordo", "Bordó", "#6e1423"),
+  ribbon("naranja", "Naranja", "#e07a2c"),
+  ribbon("amarilla", "Amarilla", "#f0c02e"),
+  ribbon("verde", "Verde", "#4f7a4a"),
+  ribbon("celeste", "Celeste", "#8fc1e3"),
+  ribbon("azul", "Azul", "#27509b"),
+  ribbon("violeta", "Violeta", "#7b4fa3"),
+  ribbon("fucsia", "Fucsia", "#d0267c"),
+  ribbon("rosa", "Rosa", "#f2a7bd"),
+  ribbon("blanca", "Blanca", "#f5f2ec"),
+  ribbon("negra", "Negra", "#2a2829"),
 ];
 
 /** Limits are provisional until Tita confirms the printed size. */
@@ -210,7 +230,7 @@ export const presets: Preset[] = [
       { elementId: "rosa", variantId: "roja", quantity: 3 },
       { elementId: "florcita", variantId: "blanca", quantity: 3 },
     ],
-    wrapId: "blanco",
+    wrapId: "kraft",
     ribbonId: "roja",
   },
   {
@@ -222,7 +242,7 @@ export const presets: Preset[] = [
       { elementId: "tulipan", variantId: "blanco", quantity: 1 },
       { elementId: "lavanda", variantId: "violeta", quantity: 2 },
     ],
-    wrapId: "tul",
+    wrapId: "kraft",
     ribbonId: null,
   },
 ];

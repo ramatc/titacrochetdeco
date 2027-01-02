@@ -93,6 +93,8 @@ export type Wrap = {
 
 export type Ribbon = {
   id: string;
+  /** Short option label, e.g. "Roja". */
+  label: string;
   name: string;
   price: number | null;
   available: boolean;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cardOptions, elements, presets } from "@/data/bouquet";
+import { existsSync } from "node:fs";
+import { cardOptions, elements, presets, ribbons, wraps } from "@/data/bouquet";
 import { addPiece, applyPreset, countOf, emptyConfig, isEmpty, moveItem, recolorItem, setCard, tidy } from "./config";
 import { estimate } from "./pricing";
 import { detailText, inquiryText } from "./summary";
@@ -115,6 +116,27 @@ describe("card", () => {
   });
 });
 
+describe("wrapping", () => {
+  it("only offers kraft paper, presets included", () => {
+    expect(wraps.map((wrap) => wrap.id)).toEqual(["kraft"]);
+    expect(presets.every((preset) => preset.wrapId === "kraft")).toBe(true);
+  });
+
+  it("offers ribbons in many colors, each with its own image", () => {
+    expect(ribbons.length).toBeGreaterThanOrEqual(12);
+    expect(new Set(ribbons.map((ribbon) => ribbon.id)).size).toBe(ribbons.length);
+    expect(new Set(ribbons.map((ribbon) => ribbon.asset.src)).size).toBe(ribbons.length);
+    for (const { asset } of ribbons) expect(existsSync(`public${asset.src}`)).toBe(true);
+  });
+
+  it.each(["blanco", "tul"])("moves a bouquet saved with %s to kraft and reports it", (wrapId) => {
+    const config = { ...add(emptyConfig(), "rosa", "roja", 1), wrapId, ribbonId: "roja" };
+    const result = restore(serialize(config))!;
+    expect(result.config).toEqual({ ...config, wrapId: "kraft" });
+    expect(result.dropped).toBe(1);
+  });
+});
+
 describe("storage", () => {
   it("round-trips the configuration without prices", () => {
     const config = setCard(add(emptyConfig(), "tulipan", "celeste", 3), { enabled: true, message: "Hola" });
@@ -156,9 +178,8 @@ describe("storage", () => {
     expect(restore(JSON.stringify(saved))!.config.items[0].dx).toBeUndefined();
   });
 
-  it("treats a chosen wrap or ribbon as progress worth keeping", () => {
+  it("treats a chosen ribbon as progress worth keeping", () => {
     expect(isEmpty(emptyConfig())).toBe(true);
-    expect(isEmpty({ ...emptyConfig(), wrapId: "tul" })).toBe(false);
     expect(isEmpty({ ...emptyConfig(), ribbonId: "roja" })).toBe(false);
   });
 

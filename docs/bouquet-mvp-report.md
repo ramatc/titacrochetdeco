@@ -77,8 +77,8 @@ El detalle de cada pedido a Tita está en [`bouquet-assets.md`](bouquet-assets.m
 **Bloquea la publicación**
 
 - [ ] Precios unitarios confirmados, incluida la florcita blanca
-- [ ] Costo de cada papel, de la cinta y de la tarjeta, o "incluido"
-- [ ] Fotos reales de papeles, cinta y tarjeta, en lugar de los dibujos
+- [ ] Costo del papel kraft, de la cinta y de la tarjeta, o "incluido"
+- [ ] Fotos reales del papel kraft, las cintas y la tarjeta, en lugar de los dibujos
 - [ ] Tita aprueba cómo se ven las flores y sus tamaños relativos
 - [ ] Prueba en un iPhone y un Android: armar, arrastrar, descargar y consultar
 - [ ] La misma prueba desde el navegador interno de Instagram
@@ -87,7 +87,7 @@ El detalle de cada pedido a Tita está en [`bouquet-assets.md`](bouquet-assets.m
 
 - [ ] Fotos propias de cada flor
 - [ ] Medida de la tarjeta, para habilitar la impresión
-- [ ] Más colores, cintas y complementos
+- [ ] Más colores de flores y complementos
 - [ ] Estilos redondo y silvestre
 
 **El día del lanzamiento**

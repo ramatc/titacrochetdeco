@@ -1,11 +1,11 @@
 # Armá tu ramo: recursos y definiciones pendientes
 
 La página funciona, y está enlazada desde el sitio, con un aviso de "En preparación" hasta completar esta lista. Las imágenes actuales son
-provisorias: los recortes salen de fotos reales del catálogo; los papeles, la cinta, la tarjeta
+provisorias: los recortes salen de fotos reales del catálogo; el papel, las cintas, la tarjeta
 y los tallos están dibujados y no son fotos de los materiales de Tita.
 
-**Resumen de lo que falta:** 9 imágenes dibujadas para reemplazar por fotos (6 de papeles, cinta,
-tarjeta y tallo), 13 recortes provisorios para mejorar, 6 precios (florcita, tres papeles, cinta y
+**Resumen de lo que falta:** 16 imágenes dibujadas para reemplazar por fotos (2 del papel kraft, 12
+cintas, tarjeta y tallo), 13 recortes provisorios para mejorar, 4 precios (florcita, papel, cinta y
 tarjeta) y la medida de la tarjeta. El estado general está en
 [`bouquet-mvp-report.md`](bouquet-mvp-report.md).
 
@@ -41,9 +41,7 @@ tarjeta) y la medida de la tarjeta. El estado general está en
 | `hojas`, `hoja-tulipan` | Recortes; la segunda con el verde ajustado | Foto propia |
 | `tallo` | Dibujado | Foto de un tallo recto |
 | `papel-kraft-atras` / `-frente` | Dibujado | Foto del papel armado, en dos capas |
-| `papel-blanco-atras` / `-frente` | Dibujado | Ídem |
-| `tul-blanco-atras` / `-frente` | Dibujado | Ídem, con transparencia parcial |
-| `cinta-roja` | Dibujada | Foto de la cinta atada |
+| `cinta-*` (12 colores) | Dibujadas; todas salen de la roja | Foto de la cinta atada, en cada color |
 | `tarjeta` | Dibujada | Diseño real de la tarjeta |
 
 En los papeles, el punto donde se atan los tallos va en x 50 %, y 74,4 % de la imagen. La
@@ -51,6 +49,8 @@ abertura del frente forma una V que empieza un 10 % más arriba de ese punto.
 
 ## Definiciones de Tita
 
+- **Papel:** solo kraft, con una hoja blanca por dentro (confirmado). La cinta puede ser de cualquier color: se ofrecen 12 y se
+  agregan más en `ribbons`, dentro de `src/data/bouquet.ts`, con su imagen `cinta-<id>.webp`.
 - **Precios unitarios:** confirmar girasol $11.000, tulipán $8.500, rosa $12.500, lavanda $3.000,
   margarita $7.000, Flor Shrek $14.000 y Pascal $14.000. Falta la florcita blanca.
 - **Papel, cinta y tarjeta:** decir si están incluidos (`price: 0`) o cuánto suman. Hoy figuran
