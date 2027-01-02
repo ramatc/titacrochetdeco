@@ -1,7 +1,8 @@
 # Tita Crochet
 
 Editorial web catalog for Tita Crochet. Shows the pieces and their prices and sends
-every inquiry to Instagram. There is no cart or checkout by design.
+every inquiry to Instagram. Handmade pieces have no cart or checkout by design; only the PDF
+patterns in `/patrones` are paid online.
 
 ## Run
 
@@ -10,7 +11,7 @@ npm install
 npm run dev     # http://localhost:3000
 npm run build   # production build
 npm run lint
-npm test        # bouquet builder logic
+npm test        # bouquet builder and pattern store logic
 ```
 
 ## Editing content
@@ -22,6 +23,7 @@ npm test        # bouquet builder logic
 | Home copy (hero, editorial, about, how to order) | `src/content/home.ts` |
 | Links, Instagram, location, SEO defaults | `src/content/site.ts` |
 | Instagram section photos | `src/data/instagram.ts` |
+| Patterns for sale, prices, launch switch | `src/data/patterns.ts` |
 | Bouquet builder: flowers, wraps, complements, card, launch switch | `src/data/bouquet.ts` |
 
 > Prices in `src/data/products.ts` are **example values**. Review them before launch.
@@ -56,11 +58,17 @@ a ready-made message (product name, price and link) to the clipboard and open
 to `elements`; the engine in `src/lib/bouquet/` needs no changes. Pending images, prices and
 decisions are listed in [`docs/bouquet-assets.md`](docs/bouquet-assets.md).
 
+### Pattern store
+
+`/patrones` sells patterns with Mercado Pago and emails the PDF once the payment is approved.
+It stays unlinked and `noindex` until `patternsPublished` is `true` in `src/data/patterns.ts`.
+Setup, environment variables and launch checklist: [`docs/patterns-launch.md`](docs/patterns-launch.md).
+
 ## Structure
 
 ```
 src/
-  app/          routes: /, /catalogo, /catalogo/[categoria], /productos/[slug], SEO files
+  app/          routes: /, /catalogo, /catalogo/[categoria], /productos/[slug], /patrones, SEO files
   components/   layout/, home/, product/, catalog/, ui/
   content/      editable copy and site settings
   data/         products, categories, feed photos

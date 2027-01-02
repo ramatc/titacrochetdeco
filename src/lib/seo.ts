@@ -65,3 +65,8 @@ export function productMetaDescription(description: string): string {
   ];
   return candidates.find((text) => text.length <= 165) ?? description;
 }
+
+/** Keeps a page out of search engines until its section is launched. */
+export function hiddenUntil(published: boolean): Metadata {
+  return published ? {} : { robots: { index: false, follow: false } };
+}

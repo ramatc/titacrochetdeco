@@ -2,7 +2,9 @@
  * Site-wide content and links. Edit copy here, not inside components.
  */
 import { bouquetPage } from "@/content/bouquet";
+import { patternsPage } from "@/content/patterns";
 import { bouquetBuilderLinked } from "@/data/bouquet";
+import { patternsPublished } from "@/data/patterns";
 import { siteUrl } from "@/lib/site-url";
 
 export const site = {
@@ -53,6 +55,11 @@ const builderNav: NavItem[] = bouquetBuilderLinked
   ? [{ label: bouquetPage.navLabel, href: bouquetPage.path }]
   : [];
 
+/** The pattern store is linked only once it is launched. */
+const patternsNav: NavItem[] = patternsPublished
+  ? [{ label: patternsPage.navLabel, href: patternsPage.path }]
+  : [];
+
 export const mainNav: NavItem[] = [
   { label: "Catálogo", href: "/catalogo" },
   { label: "Ramos y Flores", href: "/catalogo/ramos-y-flores" },
@@ -61,6 +68,7 @@ export const mainNav: NavItem[] = [
   { label: "Baby", href: "/catalogo/baby" },
   { label: "Combos", href: "/catalogo/combos" },
   { label: "Personalizados", href: "/catalogo/personalizados" },
+  ...patternsNav,
   { label: "Sobre Tita", href: "/#sobre-tita" },
 ];
 
@@ -70,6 +78,7 @@ export const footerNav: NavItem[] = [
   ...builderNav,
   { label: "Amigurumis", href: "/catalogo/amigurumis" },
   { label: "Personalizados", href: "/catalogo/personalizados" },
+  ...patternsNav,
   { label: "Preguntas frecuentes", href: "/#preguntas-frecuentes" },
   { label: "Sobre Tita", href: "/#sobre-tita" },
   { label: "Instagram", href: instagram.profileUrl },

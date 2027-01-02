@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
 import { bouquetPage } from "@/content/bouquet";
 import { hero } from "@/content/home";
+import { patternsPage } from "@/content/patterns";
 import { bouquetBuilderPublished } from "@/data/bouquet";
+import { patternsPublished } from "@/data/patterns";
 import { getCategories, getProducts } from "@/lib/catalog";
+import { getPatterns } from "@/lib/patterns/catalog";
 import { absoluteUrl } from "@/lib/site-url";
 
 /*
@@ -17,6 +20,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/"), images: imageUrls([hero.photo.src]) },
     { url: absoluteUrl("/catalogo") },
     ...(bouquetBuilderPublished ? [{ url: absoluteUrl(bouquetPage.path) }] : []),
+    ...(patternsPublished
+      ? [
+          { url: absoluteUrl(patternsPage.path) },
+          ...getPatterns().map((pattern) => ({
+            url: absoluteUrl(`${patternsPage.path}/${pattern.slug}`),
+            images: imageUrls(pattern.images.map((image) => image.src)),
+          })),
+        ]
+      : []),
     ...getCategories().map((category) => ({
       url: absoluteUrl(`/catalogo/${category.slug}`),
       images: imageUrls([category.cover.src]),

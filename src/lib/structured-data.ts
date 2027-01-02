@@ -1,6 +1,7 @@
 import { instagram, site } from "@/content/site";
 import { absoluteUrl } from "@/lib/site-url";
 import type { Category, Product } from "@/types/catalog";
+import type { Pattern } from "@/types/pattern";
 
 /*
  * schema.org JSON-LD builders. Only facts already published on the site:
@@ -138,6 +139,29 @@ export function productSchema(product: Product, category: Category | undefined) 
       url: absoluteUrl("/"),
     },
     ...(offers ? { offers } : {}),
+  };
+}
+
+/** Digital pattern. Sold online at a final price, so its availability is declared. */
+export function patternSchema(pattern: Pattern, path: string) {
+  const url = absoluteUrl(path);
+  const images = pattern.images.flatMap((image) => (image.src ? [absoluteUrl(image.src)] : []));
+
+  return {
+    "@type": "Product",
+    "@id": `${url}#product`,
+    name: pattern.headline,
+    description: pattern.description,
+    url,
+    ...(images.length ? { image: images } : {}),
+    brand: { "@type": "Brand", name: site.name },
+    offers: {
+      "@type": "Offer",
+      price: pattern.price,
+      priceCurrency: "ARS",
+      url,
+      availability: "https://schema.org/InStock",
+    },
   };
 }
 
