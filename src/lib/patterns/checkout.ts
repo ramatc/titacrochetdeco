@@ -13,7 +13,8 @@ export const checkoutErrors = {
   service: "No pudimos iniciar la compra. Probá de nuevo en unos minutos.",
 };
 
-const emailPattern = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
+/** Strict on purpose: an address the email service rejects would only fail after the payment. */
+const emailPattern = /^[\w%+'-]+(\.[\w%+'-]+)*@([a-z0-9-]+\.)+[a-z]{2,}$/i;
 
 /** Returns the payment URL, or the message to show. Never charges for what cannot be delivered. */
 export async function startCheckout(

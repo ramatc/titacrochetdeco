@@ -44,10 +44,12 @@ export function Header() {
             href={instagram.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 text-[0.8125rem] tracking-[0.03em] text-ink lg:inline-flex"
+            aria-label="Instagram"
+            className="hidden min-h-11 items-center gap-2 text-[0.8125rem] tracking-[0.03em] text-ink lg:inline-flex"
           >
             <InstagramIcon />
-            <span className="link-underline">Instagram</span>
+            {/* Icon only until xl: the full menu needs the room. */}
+            <span className="link-underline hidden xl:inline">Instagram</span>
           </a>
           <MobileMenu pathname={pathname} />
         </div>

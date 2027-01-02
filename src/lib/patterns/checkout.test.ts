@@ -23,7 +23,7 @@ describe("startCheckout", () => {
     expect(deps.createPreference).toHaveBeenCalledWith(pattern, "ana@example.com");
   });
 
-  it.each(["", "ana", "ana@", "ana@example", "a na@example.com", "a@b.com,c@d.com", `${"a".repeat(250)}@b.com`])(
+  it.each(["", "ana", "ana@", "ana@example", "a na@example.com", "a@b.com,c@d.com", "ana..paz@example.com", "ana.@example.com", ".ana@example.com", "ana@example..com", "muñeca@example.com", `${"a".repeat(250)}@b.com`])(
     "rejects the email %j",
     async (email) => {
       const deps = setup();
@@ -31,6 +31,10 @@ describe("startCheckout", () => {
       expect(deps.createPreference).not.toHaveBeenCalled();
     },
   );
+
+  it.each(["ana.paz+tita@mail.example.com.ar", "ANA_1-2@example.com"])("accepts the email %j", async (email) => {
+    expect(await startCheckout("conejo", email, setup())).toHaveProperty("url");
+  });
 
   it("never charges for a pattern that could not be delivered", async () => {
     const cases: Partial<CheckoutDeps>[] = [

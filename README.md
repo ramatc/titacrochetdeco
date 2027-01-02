@@ -23,7 +23,7 @@ npm test        # bouquet builder and pattern store logic
 | Home copy (hero, editorial, about, how to order) | `src/content/home.ts` |
 | Links, Instagram, location, SEO defaults | `src/content/site.ts` |
 | Instagram section photos | `src/data/instagram.ts` |
-| Patterns for sale, prices, launch switch | `src/data/patterns.ts` |
+| Patterns (free and for sale), prices, launch switch | `src/data/patterns.ts` |
 | Bouquet builder: flowers, wraps, complements, card, launch switch | `src/data/bouquet.ts` |
 
 > Prices in `src/data/products.ts` are **example values**. Review them before launch.
@@ -60,7 +60,8 @@ decisions are listed in [`docs/bouquet-assets.md`](docs/bouquet-assets.md).
 
 ### Pattern store
 
-`/patrones` sells patterns with Mercado Pago and emails the PDF once the payment is approved.
+`/patrones` offers free patterns to download, and sells others with Mercado Pago: the PDF is emailed
+once the payment is approved.
 It stays unlinked and `noindex` until `patternsPublished` is `true` in `src/data/patterns.ts`.
 Setup, environment variables and launch checklist: [`docs/patterns-launch.md`](docs/patterns-launch.md).
 

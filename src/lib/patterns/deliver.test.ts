@@ -64,6 +64,13 @@ describe("deliverPayment", () => {
     }
   });
 
+  it("sends nothing when the payment does not say what the price was", async () => {
+    for (const price of [undefined, null, "", 0]) {
+      const deps = setup({ ...approved, metadata: { ...approved.metadata, price } });
+      expect(await deliverPayment("99", deps)).toBe("ignored");
+    }
+  });
+
   it("honours the price paid even if the catalog price went up later", async () => {
     const deps = setup(approved, { findPattern: () => ({ ...pattern, price: 9000 }) });
     expect(await deliverPayment("99", deps)).toBe("delivered");

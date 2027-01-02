@@ -5,11 +5,20 @@ export const patternsPage = {
   navLabel: "Patrones",
   metaTitle: "Patrones de crochet en PDF",
   metaDescription:
-    "Patrones de crochet en PDF de Tita Crochet. Elegí el tuyo, pagalo con Mercado Pago y recibilo en tu mail para empezar a tejer.",
+    "Patrones de crochet en PDF de Tita Crochet, gratis y pagos. Descargá los gratuitos al instante o recibí en tu mail el que elijas comprar.",
   title: "Patrones",
-  lead: "Para tejer las piezas de Tita con tus propias manos. Elegí un patrón, pagalo con Mercado Pago y te lo mandamos por mail en PDF.",
+  lead: "Instrucciones en PDF para tejer con tus propias manos.",
   previewNote: "Sección en preparación: todavía no está publicada.",
   empty: "Estamos preparando los primeros patrones.",
+  free: {
+    title: "Patrones gratis",
+    lead: "Descargalos al instante, sin dejar tus datos.",
+    cta: "Descargar PDF",
+  },
+  paid: {
+    title: "Patrones a la venta",
+    lead: "Elegí el tuyo, pagalo con Mercado Pago y te lo mandamos por mail.",
+  },
 };
 
 export type PurchaseState = "aprobada" | "pendiente" | "rechazada";

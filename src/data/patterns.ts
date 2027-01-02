@@ -1,8 +1,8 @@
-import type { Pattern } from "@/types/pattern";
+import type { FreePattern, Pattern } from "@/types/pattern";
 
 /*
- * Patterns sold as PDF. To add one, upload its PDF to the private Blob store
- * and add an entry here. Steps in docs/patterns-launch.md.
+ * Crochet patterns: `patterns` are sold, `freePatterns` are downloaded by anyone.
+ * Steps to add one in docs/patterns-launch.md.
  */
 
 /**
@@ -11,7 +11,7 @@ import type { Pattern } from "@/types/pattern";
  */
 export const patternsPublished = false;
 
-/** Do not change the slug of a sold pattern: pending deliveries look it up here. */
+/** For sale, with the PDF in the private Blob store. Do not change the slug of a sold pattern: pending deliveries look it up here. */
 export const patterns: Pattern[] = [
   {
     slug: "patron-de-prueba",
@@ -22,6 +22,18 @@ export const patterns: Pattern[] = [
     level: "Principiante",
     images: [{ alt: "Patrón de prueba" }],
     pdf: "patrones/patron-de-prueba.pdf",
+    draft: true,
+  },
+];
+
+/** Free, with the PDF in public/patrones-gratis/. Never put a PDF that is for sale there. */
+export const freePatterns: FreePattern[] = [
+  {
+    slug: "patron-gratis-de-prueba",
+    name: "Patrón gratis de prueba",
+    level: "Principiante",
+    image: { alt: "Patrón gratis de prueba" },
+    file: "/patrones-gratis/patron-gratis-de-prueba.pdf",
     draft: true,
   },
 ];

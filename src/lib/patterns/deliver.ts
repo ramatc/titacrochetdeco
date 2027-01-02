@@ -25,7 +25,8 @@ export async function deliverPayment(paymentId: string, deps: DeliveryDeps): Pro
   if (typeof slug !== "string" || typeof to !== "string") return "ignored";
 
   // The price at checkout time, so a later catalog change does not block a paid order.
-  const covered = payment.currency === "ARS" && payment.amount >= Number(price);
+  const covered = 
+    typeof price === "number" && price > 0 && payment.currency === "ARS" && payment.amount >= price;
   if (!covered) {
     console.error(`[patrones] Payment ${payment.id} does not cover the price of ${slug}`);
     return "ignored";
