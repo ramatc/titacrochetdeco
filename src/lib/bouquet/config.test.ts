@@ -27,13 +27,23 @@ describe("pieces", () => {
 
   it("ignores unknown and unavailable options", () => {
     expect(isEmpty(addPiece(emptyConfig(), "orquidea", "x"))).toBe(true);
-    expect(isEmpty(addPiece(emptyConfig(), "rosa", "azul"))).toBe(true);
+    expect(isEmpty(addPiece(emptyConfig(), "rosa", "inexistente"))).toBe(true);
+  });
+
+  it.each(["rosa", "tulipan"])("offers %s in the same ten colors, each with its own image", (id) => {
+    const { variants } = elements.find((element) => element.id === id)!;
+    const swatches = (other: string) => elements.find((element) => element.id === other)!.variants.length;
+    expect(variants).toHaveLength(10);
+    expect(swatches("rosa")).toBe(swatches("tulipan"));
+    expect(new Set(variants.map((variant) => variant.id)).size).toBe(10);
+    expect(new Set(variants.map((variant) => variant.asset.src)).size).toBe(10);
+    for (const { asset } of variants) expect(existsSync(`public${asset.src}`)).toBe(true);
   });
 
   it("recolors and moves a single piece", () => {
     const config = add(emptyConfig(), "tulipan", "rojo", 2);
     expect(recolorItem(config, 1, "blanco").items.map((i) => i.variantId)).toEqual(["blanco", "rojo"]);
-    expect(recolorItem(config, 1, "violeta")).toBe(config);
+    expect(recolorItem(config, 1, "inexistente")).toBe(config);
     const moved = moveItem(config, 2, 540, 380);
     expect(moved.items[0]).toBe(config.items[0]);
     expect(moved.items[1]).toMatchObject({ x: config.items[1].x, y: config.items[1].y, dx: expect.any(Number) });

@@ -73,6 +73,15 @@ export const elements: BouquetElement[] = [
     foliage: { asset: leaves, width: 150, offset: 150 },
     variants: [
       { id: "roja", label: "Roja", singular: "rosa roja", plural: "rosas rojas", swatch: "#b3172b", available: true, asset: image("rosa-roja", 406, 480) },
+      { id: "bordo", label: "Bordó", singular: "rosa bordó", plural: "rosas bordó", swatch: "#6e1423", available: true, asset: image("rosa-bordo", 406, 480) },
+      { id: "rosada", label: "Rosada", singular: "rosa rosada", plural: "rosas rosadas", swatch: "#eda3b9", available: true, asset: image("rosa-rosada", 406, 480) },
+      { id: "fucsia", label: "Fucsia", singular: "rosa fucsia", plural: "rosas fucsia", swatch: "#cf2a7a", available: true, asset: image("rosa-fucsia", 406, 480) },
+      { id: "naranja", label: "Naranja", singular: "rosa naranja", plural: "rosas naranja", swatch: "#e37c34", available: true, asset: image("rosa-naranja", 406, 480) },
+      { id: "amarilla", label: "Amarilla", singular: "rosa amarilla", plural: "rosas amarillas", swatch: "#ecc94b", available: true, asset: image("rosa-amarilla", 406, 480) },
+      { id: "blanca", label: "Blanca", singular: "rosa blanca", plural: "rosas blancas", swatch: "#f4f2ee", available: true, asset: image("rosa-blanca", 406, 480) },
+      { id: "celeste", label: "Celeste", singular: "rosa celeste", plural: "rosas celestes", swatch: "#9dbde2", available: true, asset: image("rosa-celeste", 406, 480) },
+      { id: "azul", label: "Azul", singular: "rosa azul", plural: "rosas azules", swatch: "#2d539c", available: true, asset: image("rosa-azul", 406, 480) },
+      { id: "violeta", label: "Violeta", singular: "rosa violeta", plural: "rosas violetas", swatch: "#7d54a6", available: true, asset: image("rosa-violeta", 406, 480) },
     ],
   },
   {
@@ -144,9 +153,15 @@ export const elements: BouquetElement[] = [
     foliage: { asset: tulipLeaf, width: 46, offset: 115, side: 30 },
     variants: [
       { id: "rojo", label: "Rojo", singular: "tulipán rojo", plural: "tulipanes rojos", swatch: "#b8322f", available: true, asset: image("tulipan-rojo", 480, 473) },
-      { id: "blanco", label: "Blanco", singular: "tulipán blanco", plural: "tulipanes blancos", swatch: "#f4f2ee", available: true, asset: image("tulipan-blanco", 396, 480) },
+      { id: "bordo", label: "Bordó", singular: "tulipán bordó", plural: "tulipanes bordó", swatch: "#6e1423", available: true, asset: image("tulipan-bordo", 428, 480) },
+      { id: "rosado", label: "Rosado", singular: "tulipán rosado", plural: "tulipanes rosados", swatch: "#eda3b9", available: true, asset: image("tulipan-rosado", 428, 480) },
+      { id: "fucsia", label: "Fucsia", singular: "tulipán fucsia", plural: "tulipanes fucsia", swatch: "#cf2a7a", available: true, asset: image("tulipan-fucsia", 428, 480) },
+      { id: "naranja", label: "Naranja", singular: "tulipán naranja", plural: "tulipanes naranja", swatch: "#e37c34", available: true, asset: image("tulipan-naranja", 428, 480) },
       { id: "amarillo", label: "Amarillo", singular: "tulipán amarillo", plural: "tulipanes amarillos", swatch: "#ecd27a", available: true, asset: image("tulipan-amarillo", 426, 480) },
+      { id: "blanco", label: "Blanco", singular: "tulipán blanco", plural: "tulipanes blancos", swatch: "#f4f2ee", available: true, asset: image("tulipan-blanco", 396, 480) },
       { id: "celeste", label: "Celeste", singular: "tulipán celeste", plural: "tulipanes celestes", swatch: "#9dbde2", available: true, asset: image("tulipan-celeste", 428, 480) },
+      { id: "azul", label: "Azul", singular: "tulipán azul", plural: "tulipanes azules", swatch: "#2d539c", available: true, asset: image("tulipan-azul", 428, 480) },
+      { id: "violeta", label: "Violeta", singular: "tulipán violeta", plural: "tulipanes violetas", swatch: "#7d54a6", available: true, asset: image("tulipan-violeta", 428, 480) },
     ],
   },
   {

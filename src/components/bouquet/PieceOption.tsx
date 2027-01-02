@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { addPiece, canAdd, countOf, removeLast } from "@/lib/bouquet/config";
 import { fitsStyle, unitPrice } from "@/lib/bouquet/options";
 import { formatAmount } from "@/lib/format";
@@ -19,6 +20,31 @@ export function PieceOption({ element, config, onUpdate }: PieceOptionProps) {
   const [variantId, setVariantId] = useState(
     () => (element.variants.find((variant) => variant.available) ?? element.variants[0]).id,
   );
+  const [choosing, setChoosing] = useState(false);
+  const card = useRef<HTMLLIElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const palette = useRef<HTMLDivElement>(null);
+  const paletteId = `colores-${element.id}`;
+
+  useEffect(() => {
+    if (!choosing) return;
+    palette.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    const closeOutside = (event: Event) => {
+      if (!card.current?.contains(event.target as Node)) setChoosing(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
+  }, [choosing]);
+
+  const closePalette = () => {
+    setChoosing(false);
+    trigger.current?.focus({ preventScroll: true });
+  };
+
   const variant = element.variants.find((option) => option.id === variantId)!;
   const price = unitPrice(element);
   const quantity = countOf(config, element.id, variantId);
@@ -27,7 +53,13 @@ export function PieceOption({ element, config, onUpdate }: PieceOptionProps) {
   const compatible = fitsStyle(element, config.styleId);
 
   return (
-    <li className="flex flex-col">
+    <li
+      ref={card}
+      className="flex flex-col"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && choosing) closePalette();
+      }}
+    >
       <div className="relative flex aspect-square items-center justify-center bg-linen">
         {variant.asset.src ? (
           <Image
@@ -40,8 +72,53 @@ export function PieceOption({ element, config, onUpdate }: PieceOptionProps) {
         ) : (
           <p className="text-center text-xs text-ink-soft">Foto pendiente</p>
         )}
+        {/* Opens over the photo, so choosing a color never moves the grid. */}
+        {choosing && (
+          <div
+            ref={palette}
+            id={paletteId}
+            role="group"
+            aria-label={`Color: ${element.name.toLowerCase()}`}
+            className="absolute inset-0 grid grid-cols-4 content-center border border-line-control bg-cream"
+          >
+            {element.variants.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className="swatch w-full!"
+                title={option.label}
+                aria-label={`${option.label}${option.available ? "" : " (no disponible)"}`}
+                aria-pressed={option.id === variantId}
+                disabled={!option.available}
+                onClick={() => {
+                  setVariantId(option.id);
+                  closePalette();
+                }}
+              >
+                <span aria-hidden="true" style={{ backgroundColor: option.swatch }} />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
-      <h3 className="mt-3 text-sm">{element.name}</h3>
+      <div className="mt-3 flex items-center justify-between gap-1">
+        <h3 className="text-sm">{element.name}</h3>
+        {element.variants.length > 1 && (
+          <button
+            ref={trigger}
+            type="button"
+            className="-my-3 inline-flex min-h-11 items-center gap-1 text-xs"
+            aria-expanded={choosing}
+            aria-controls={choosing ? paletteId : undefined}
+            onClick={() => setChoosing((open) => !open)}
+          >
+            <span aria-hidden="true" className="size-3 shrink-0 rounded-full border border-line-control" style={{ backgroundColor: variant.swatch }} />
+            <span className="sr-only">Cambiar color, ahora </span>
+            {variant.label}
+            <ChevronDown aria-hidden="true" strokeWidth={1.5} className={`-mr-0.5 size-3 shrink-0 transition-transform duration-200 ${choosing ? "rotate-180" : ""}`} />
+          </button>
+        )}
+      </div>
       <p className="mt-0.5 text-[0.8125rem] text-ink-soft">
         {price === null ? "Precio a confirmar" : `${formatAmount(price)} c/u`}
       </p>
@@ -62,34 +139,6 @@ export function PieceOption({ element, config, onUpdate }: PieceOptionProps) {
         )}
       </div>
 
-      {/* After the stepper, so quantities line up across the row. */}
-      {element.variants.length > 1 && (
-        <fieldset className="mt-3">
-          <legend className="text-xs text-ink-soft">
-            Color: <span className="text-ink">{variant.label.toLowerCase()}</span>
-          </legend>
-          <div className="-ml-1.5 mt-1 flex flex-wrap">
-            {element.variants.map((option) => (
-              <label key={option.id} className="swatch" title={option.label}>
-                <input
-                  type="radio"
-                  name={`color-${element.id}`}
-                  value={option.id}
-                  checked={option.id === variantId}
-                  disabled={!option.available}
-                  onChange={() => setVariantId(option.id)}
-                  className="sr-only"
-                />
-                <span aria-hidden="true" style={{ backgroundColor: option.swatch }} />
-                <span className="sr-only">
-                  {option.label}
-                  {option.available ? "" : " (no disponible)"}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
       {others.length > 0 && (
         <p className="mt-2 text-xs text-ink-soft">
           También:{" "}

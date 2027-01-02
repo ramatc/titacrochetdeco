@@ -61,7 +61,8 @@ abertura del frente forma una V que empieza un 10 % más arriba de ese punto.
   margarita $7.000, Flor Shrek $14.000 y Pascal $14.000. Falta la florcita blanca.
 - **Extras:** tul $1.000, cinta $1.000 y tarjeta $1.500 (confirmados). Falta el papel kraft: decir si está
   incluido (`price: 0`) o cuánto suma. Hoy figura "a confirmar".
-- **Colores:** la ficha de la rosa dice "otros colores a elección", pero solo hay fotos de la roja.
+- **Colores:** rosa y tulipán van en color a elección (confirmado); se ofrecen diez. Solo son fotos reales la
+  rosa roja y los tulipanes rojo, blanco, amarillo y celeste: las demás están recoloreadas a partir de esas.
 - **Estilos:** solo se ofrece el clásico. Redondo y silvestre están listos; se activan con
   `approved: true`.
 - **Cantidad máxima:** 8 flores por ramo (confirmado, `maxFlowers`). El complemento no cuenta.

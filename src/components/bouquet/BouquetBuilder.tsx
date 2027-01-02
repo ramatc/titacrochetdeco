@@ -193,7 +193,7 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
                 {getVariant(selected.elementId, selected.variantId)?.singular}
               </p>
               {selectedElement.variants.length > 1 && (
-                <div role="group" aria-label="Cambiar color" className="flex">
+                <div role="group" aria-label="Cambiar color" className="flex flex-wrap">
                   {selectedElement.variants.map((variant) => (
                     <button
                       key={variant.id}
