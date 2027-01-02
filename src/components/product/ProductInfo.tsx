@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getCategory } from "@/lib/catalog";
-import { formatPrice } from "@/lib/format";
+import { formatAmount, formatPrice } from "@/lib/format";
 import { productInquiryMessage } from "@/lib/inquiry";
 import { InquiryButton } from "@/components/InquiryButton";
 import { ButtonLink } from "@/components/ui/Button";
@@ -11,9 +11,12 @@ export function ProductInfo({ product }: { product: Product }) {
   const category = getCategory(product.category);
 
   const details = [
-    { term: "Hecho", value: "Tejido a mano al crochet" },
     product.dimensions && { term: "Medidas", value: product.dimensions },
     product.colors && { term: "Colores", value: product.colors },
+    category?.extra && {
+      term: "Opcional",
+      value: `${category.extra.label} (+ ${formatAmount(category.extra.price)})`,
+    },
     {
       term: "Entrega",
       value: product.madeToOrder

@@ -36,6 +36,8 @@ export type Category = {
   quote?: Quote;
   /** "Sobre esta pieza" note shown on every product of this category. */
   productNote: string;
+  /** Optional paid extra listed in the details of every product of this category. */
+  extra?: { label: string; price: number };
   /** Representative image for navigation and share cards. */
   cover: Photo;
 };

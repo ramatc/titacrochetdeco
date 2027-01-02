@@ -139,6 +139,7 @@ export const categories: Category[] = [
     ],
     productNote:
       "Cada combo junta una pieza tejida a mano con su taza, para regalar todo junto. Si querés otra flor u otro personaje, armamos la combinación por mensaje.",
+    extra: { label: "Podés agregar el nombre a tu taza", price: 1500 },
     cover: {
       src: "/images/productos/combo-taza-amigurumi-1.jpg",
       alt: "Amigurumi azul de orejas grandes tejido al crochet junto a una taza con su cara",
