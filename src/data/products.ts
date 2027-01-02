@@ -117,11 +117,11 @@ export const products: Product[] = [
         alt: "Lirio tejido con camaleón sostenido en la mano frente a una reja",
       },
       {
-        src: "/images/productos/flor-rapunzel-con-pascal-3.jpg",
+        src: "/images/productos/flor-rapunzel-con-pascal-5.jpg",
         alt: "Vista de frente del lirio tejido con el camaleón sobre los pétalos",
       },
       {
-        src: "/images/productos/flor-rapunzel-con-pascal-4.jpg",
+        src: "/images/productos/flor-rapunzel-con-pascal-6.jpg",
         alt: "Lirio tejido visto de costado con el camaleón apoyado en un pétalo",
       },
     ],
@@ -131,6 +131,45 @@ export const products: Product[] = [
     colors: "Amarillo, violeta y verde",
     madeToOrder: true,
     featured: true,
+  },
+  {
+    slug: "ramo-girasoles-con-snoopy",
+    name: "Ramo Girasoles con Snoopy",
+    headline: "Ramo de girasoles con Snoopy tejido a crochet",
+    category: "ramos-y-flores",
+    price: null,
+    images: [
+      {
+        src: "/images/productos/ramo-girasoles-con-snoopy-1.jpg",
+        alt: "Ramo de dos girasoles tejidos al crochet con un Snoopy que abraza un corazón rojo, en papel kraft con moño color crema",
+      },
+      {
+        src: "/images/productos/ramo-girasoles-con-snoopy-2.jpg",
+        alt: "Ramo de tres girasoles y un tulipán amarillo tejidos, con un Snoopy que abraza un corazón rojo, en papel kraft",
+      },
+    ],
+    description:
+      "Girasoles tejidos con un Snoopy que abraza un corazón rojo. Se puede pedir con dos girasoles, o con tres y un tulipán.",
+    colors: "Amarillo, marrón, blanco y rojo",
+    madeToOrder: true,
+    featured: false,
+  },
+  {
+    slug: "ramo-tulipanes-y-lirio",
+    name: "Ramo Tulipanes y Lirio",
+    headline: "Ramo de tulipanes y lirio tejido a crochet",
+    category: "ramos-y-flores",
+    price: null,
+    images: [
+      {
+        src: "/images/productos/ramo-tulipanes-y-lirio-1.jpg",
+        alt: "Ramo de cinco tulipanes rosas y un lirio rosa y blanco tejidos al crochet, en papel kraft con moño de cinta rosa",
+      },
+    ],
+    description: "Cinco tulipanes rosas y un lirio grande de bordes blancos, envueltos en papel kraft con un moño de cinta.",
+    colors: "Rosa, blanco y verde",
+    madeToOrder: true,
+    featured: false,
   },
   {
     slug: "rosa-individual",
@@ -225,6 +264,23 @@ export const products: Product[] = [
     description: "Un perrito abrazando un corazón rojo. Pensado para regalar cariño.",
     dimensions: "18 cm de alto aprox.",
     colors: "Blanco, negro y rojo",
+    madeToOrder: true,
+    featured: false,
+  },
+  {
+    slug: "snoopy-colgante",
+    name: "Snoopy Colgante",
+    headline: "Snoopy colgante tejido a crochet",
+    category: "amigurumis",
+    price: null,
+    images: [
+      {
+        src: "/images/productos/snoopy-colgante-1.jpg",
+        alt: "Snoopy tejido al crochet con vestido rosa, colgado cabeza abajo de un cordón marrón",
+      },
+    ],
+    description: "Un Snoopy con vestido rosa que cuelga cabeza abajo de su cordón tejido.",
+    colors: "Blanco, negro y rosa",
     madeToOrder: true,
     featured: false,
   },
