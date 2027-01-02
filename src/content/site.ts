@@ -58,14 +58,10 @@ const patternsNav: NavItem[] = patternsPublished
   ? [{ label: patternsPage.navLabel, href: patternsPage.path }]
   : [];
 
+/** Kept short: the categories are filters inside the catalog. */
 export const mainNav: NavItem[] = [
   { label: "Catálogo", href: "/catalogo" },
-  { label: "Ramos y Flores", href: "/catalogo/ramos-y-flores" },
   ...builderNav,
-  { label: "Amigurumis", href: "/catalogo/amigurumis" },
-  { label: "Baby", href: "/catalogo/baby" },
-  { label: "Combos", href: "/catalogo/combos" },
-  { label: "Personalizados", href: "/catalogo/personalizados" },
   ...patternsNav,
   { label: "Sobre Tita", href: "/#sobre-tita" },
 ];

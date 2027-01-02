@@ -7,9 +7,6 @@ import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { MobileMenu } from "./MobileMenu";
 
-/** With more entries than this, the menu needs the room of the Instagram label below xl. */
-const isMenuCrowded = mainNav.length > 8;
-
 export function Header() {
   const pathname = usePathname();
 
@@ -27,7 +24,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-[clamp(1rem,calc(1rem+(100vw-64rem)/8),2rem)] whitespace-nowrap">
+          <ul className="flex items-center gap-8 whitespace-nowrap">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -47,11 +44,10 @@ export function Header() {
             href={instagram.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="hidden min-h-11 items-center gap-2 text-[0.8125rem] tracking-[0.03em] text-ink lg:inline-flex"
+            className="hidden items-center gap-2 text-[0.8125rem] tracking-[0.03em] text-ink lg:inline-flex"
           >
             <InstagramIcon />
-            <span className={`link-underline ${isMenuCrowded ? "hidden xl:inline" : ""}`}>Instagram</span>
+            <span className="link-underline">Instagram</span>
           </a>
           <MobileMenu pathname={pathname} />
         </div>

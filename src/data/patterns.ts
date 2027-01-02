@@ -9,7 +9,7 @@ import type { FreePattern, Pattern } from "@/types/pattern";
  * Launch switch. While `false` the section is not linked from the site and is
  * hidden from search engines, but it can be opened at /patrones for testing.
  */
-export const patternsPublished = false;
+export const patternsPublished = true;
 
 /**
  * Sale switch. While `false`, a published section only lists the free patterns;
