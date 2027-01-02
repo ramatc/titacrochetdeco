@@ -109,14 +109,6 @@ export const products: Product[] = [
     price: 30000,
     images: [
       {
-        src: "/images/productos/flor-rapunzel-con-pascal-1.jpg",
-        alt: "Lirio amarillo y violeta tejido al crochet con un pequeño camaleón verde encima",
-      },
-      {
-        src: "/images/productos/flor-rapunzel-con-pascal-2.jpg",
-        alt: "Lirio tejido con camaleón sostenido en la mano frente a una reja",
-      },
-      {
         src: "/images/productos/flor-rapunzel-con-pascal-5.jpg",
         alt: "Vista de frente del lirio tejido con el camaleón sobre los pétalos",
       },
