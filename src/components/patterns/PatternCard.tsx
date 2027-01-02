@@ -16,9 +16,9 @@ export function PatternCard({ pattern, priority }: { pattern: Pattern; priority:
           zoomOnHover
         />
         <div className="mt-4 flex flex-col gap-1">
-          <h3 className="text-[0.9375rem] leading-snug text-ink">{pattern.name}</h3>
+          <h3 className="text-[0.9375rem] font-semibold leading-snug text-ink">{pattern.name}</h3>
           <p className="text-sm text-ink-soft">{pattern.level}</p>
-          <p className="text-sm tabular-nums text-ink-soft">{formatAmount(pattern.price)}</p>
+          <p className="text-sm font-semibold tabular-nums text-ink-soft">{formatAmount(pattern.price)}</p>
         </div>
       </Link>
     </li>

@@ -33,8 +33,8 @@ export function ProductInfo({ product }: { product: Product }) {
         </Link>
       ) : null}
 
-      <h1 className="display mt-4 text-[2.5rem] md:text-[3.25rem]">{product.headline}</h1>
-      <p className="mt-4 text-lg tabular-nums text-ink">{formatPrice(product)}</p>
+      <h1 className="display mt-4 text-detail">{product.headline}</h1>
+      <p className="mt-4 text-xl font-semibold tabular-nums text-ink">{formatPrice(product)}</p>
 
       <p className="mt-8 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">
         {product.description}
@@ -42,7 +42,7 @@ export function ProductInfo({ product }: { product: Product }) {
 
       {product.quote && (
         <figure className="mt-8 max-w-md border-l border-line pl-5">
-          <blockquote className="display text-[1.125rem] italic leading-snug text-ink">
+          <blockquote className="display text-[1.125rem] leading-snug text-ink">
             “{product.quote.text}”
           </blockquote>
           {product.quote.author && (

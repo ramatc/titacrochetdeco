@@ -23,15 +23,15 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           gap: 64,
           padding: "72px 96px",
-          background: "#faf7f1",
-          color: "#26231f",
+          background: "#f5f1e8",
+          color: "#24221f",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 624 }}>
           <div style={{ fontSize: 72, lineHeight: 1.05 }}>
             Pequeñas cosas, tejidas para quedarse.
           </div>
-          <div style={{ fontSize: 28, color: "#6f685f" }}>
+          <div style={{ fontSize: 28, color: "#625b52" }}>
             Ramos, flores y amigurumis hechos a mano · @titacrochetdeco
           </div>
         </div>

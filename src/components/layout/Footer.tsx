@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="border-t border-line bg-linen">
       <div className="page-container grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:py-20">
         <div>
-          <Wordmark />
+          <Wordmark className="h-12" />
           <p className="display mt-6 max-w-xs text-[1.75rem] text-ink">
             Tejidos hechos a mano, punto por punto.
           </p>

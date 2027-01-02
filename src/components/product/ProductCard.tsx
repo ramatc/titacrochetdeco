@@ -64,8 +64,8 @@ export function ProductCard({
               {getCategory(product.category)?.name}
             </span>
           ) : null}
-          <Heading className="text-[0.9375rem] leading-snug text-ink">{product.name}</Heading>
-          <p className="text-sm tabular-nums text-ink-soft">{formatPrice(product)}</p>
+          <Heading className="text-[0.9375rem] font-semibold leading-snug text-ink">{product.name}</Heading>
+          <p className="text-sm font-semibold tabular-nums text-ink-soft">{formatPrice(product)}</p>
         </div>
       </Link>
     </li>

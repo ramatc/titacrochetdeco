@@ -58,14 +58,14 @@ export function SummaryStep({ config, sprites }: { config: BouquetConfig; sprite
         {lines.map((line) => (
           <div key={line.id} className="flex justify-between gap-6 border-b border-line py-3">
             <dt className="first-letter:uppercase">{line.label}</dt>
-            <dd className={line.amount === null ? "text-ink-soft" : "tabular-nums"}>
+            <dd className={line.amount === null ? "text-ink-soft" : "font-semibold tabular-nums"}>
               {line.amount === null ? "A confirmar" : formatAmount(line.amount)}
             </dd>
           </div>
         ))}
         <div className="flex items-baseline justify-between gap-6 pt-4">
           <dt>Precio estimado</dt>
-          <dd className="display text-[1.75rem] tabular-nums">{total === 0 ? "A confirmar" : formatAmount(total)}</dd>
+          <dd className="text-2xl font-semibold tabular-nums">{total === 0 ? "A confirmar" : formatAmount(total)}</dd>
         </div>
       </dl>
       <p className="mt-2 text-xs leading-relaxed text-ink-soft">

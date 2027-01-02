@@ -26,7 +26,7 @@ async function PurchaseContent({ params }: { params: Promise<{ estado: string }>
 
   return (
     <section className="page-container flex min-h-[60svh] flex-col items-start justify-center py-24">
-      <h1 className="display text-[3rem] md:text-[4.5rem]">{page.title}</h1>
+      <h1 className="display text-page">{page.title}</h1>
       <p className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">{page.text}</p>
       <p className="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">
         ¿Necesitás ayuda?{" "}

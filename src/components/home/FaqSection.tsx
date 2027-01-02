@@ -24,7 +24,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
           <ul className="border-t border-line">
             {items.map((item) => (
               <li key={item.id} className="border-b border-line py-6">
-                <h3 className="text-[1.0625rem] leading-snug text-ink">{item.question}</h3>
+                <h3 className="text-[1.0625rem] font-semibold leading-snug text-ink">{item.question}</h3>
                 <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-ink-soft">
                   {item.answer}
                 </p>

@@ -63,11 +63,11 @@ export function EditorialSection() {
 
 function Polaroid() {
   return (
-    <div className="relative rotate-[4deg] bg-cream p-2.5 pb-9 shadow-[0_22px_40px_-20px_rgba(38,35,31,0.45),0_2px_6px_rgba(38,35,31,0.08)] transition-transform duration-500 ease-(--ease-soft) sm:p-3 sm:pb-12 [@media(hover:hover)]:hover:rotate-[1.5deg]">
+    <div className="relative rotate-[4deg] bg-cream p-2.5 pb-9 shadow-[0_22px_40px_-20px_rgba(36,34,31,0.45),0_2px_6px_rgba(36,34,31,0.08)] transition-transform duration-500 ease-(--ease-soft) sm:p-3 sm:pb-12 [@media(hover:hover)]:hover:rotate-[1.5deg]">
       {/* Masking tape holding the print to the page. */}
       <span
         aria-hidden
-        className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-[5deg] bg-line-strong/55 shadow-[0_1px_2px_rgba(38,35,31,0.08)] sm:w-24"
+        className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-[5deg] bg-line-strong/55 shadow-[0_1px_2px_rgba(36,34,31,0.08)] sm:w-24"
       />
       <Photo
         photo={editorial.secondaryPhoto}

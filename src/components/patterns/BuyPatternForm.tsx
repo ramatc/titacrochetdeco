@@ -12,7 +12,7 @@ export function BuyPatternForm({ slug }: { slug: string }) {
   return (
     <form action={action} className="mt-10 max-w-md">
       <input type="hidden" name="slug" value={slug} />
-      <label htmlFor="pattern-email" className="text-sm text-ink">
+      <label htmlFor="pattern-email" className="text-sm font-medium text-ink">
         Tu mail
       </label>
       <input

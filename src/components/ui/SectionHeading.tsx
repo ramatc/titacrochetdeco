@@ -12,8 +12,8 @@ type SectionHeadingProps = {
 };
 
 const titleSizes = {
-  section: "text-[2.5rem] md:text-[3.5rem]",
-  feature: "text-[2.75rem] lg:text-[4rem] xl:text-[4.5rem]",
+  section: "text-section",
+  feature: "text-feature",
 } as const;
 
 export function SectionHeading({ id, eyebrow, title, lead, aside, size = "section" }: SectionHeadingProps) {

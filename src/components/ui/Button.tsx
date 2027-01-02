@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "secondary" | "quiet";
 
 const base =
-  "inline-flex items-center justify-center gap-2 text-sm tracking-[0.02em] transition-colors duration-300 ease-(--ease-soft)";
+  "inline-flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-300 ease-(--ease-soft)";
 
 const pill = "min-h-11 rounded-full px-6";
 

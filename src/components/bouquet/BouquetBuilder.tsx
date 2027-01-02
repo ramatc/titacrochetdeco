@@ -128,7 +128,7 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
       <p className="text-xs text-ink-soft">
         Precio estimado{count > 0 && ` · ${count} ${count === 1 ? "pieza" : "piezas"}`}
       </p>
-      <p aria-live="polite" className="display mt-1 text-2xl tabular-nums md:text-[2rem]">
+      <p aria-live="polite" className="mt-1 text-2xl font-semibold tabular-nums md:text-[1.75rem]">
         {lines.length === 0 ? formatAmount(0) : total === 0 ? "A confirmar" : formatAmount(total)}
       </p>
       {discount > 0 && <p className="mt-1 text-xs text-ink-soft">Con {formatAmount(discount)} de descuento</p>}
@@ -166,7 +166,7 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
             className={`mx-auto h-[32svh] min-h-56 lg:h-[clamp(22rem,calc(100svh-27rem),44rem)] ${count === 0 ? "bouquet-stage-empty" : ""}`}
           />
           {count === 0 && (
-            <p className="display pointer-events-none absolute inset-x-6 top-[38%] text-center text-xl text-ink md:text-3xl">
+            <p className="pointer-events-none absolute inset-x-6 top-[38%] text-center text-base font-medium text-ink md:text-xl">
               Empezá eligiendo una flor.
             </p>
           )}
@@ -278,7 +278,7 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
               )}
               {approvedStyles.length > 1 && (
                 <fieldset className="mb-8">
-                  <legend className="text-sm">Estilo</legend>
+                  <legend className="text-sm font-medium">Estilo</legend>
                   <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {approvedStyles.map((style) => {
                       const clash = config.items.some((item) => getElement(item.elementId)?.styles?.includes(style.id) === false);
@@ -313,7 +313,7 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
           {step.id === "envoltorio" && (
             <div className="flex flex-col gap-8">
               <fieldset>
-                <legend className="text-sm">Papel o tul</legend>
+                <legend className="text-sm font-medium">Papel o tul</legend>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {wraps.map((wrap) => (
                     <Choice
@@ -330,7 +330,7 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="text-sm">Cinta</legend>
+                <legend className="text-sm font-medium">Cinta</legend>
                 <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4">
                   <Choice
                     name="ribbon"

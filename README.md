@@ -41,8 +41,14 @@ The first image of a product is its grid cover. `cardFormat` (`portrait`, `squar
 
 ### Logo
 
-The logo lives in `public/brand/`: `logo-tita.svg` (header and footer) and `logo-tita.png` (share card,
+The logo lives in `public/brand/`: `logo-tita.svg` (header and footer), `logo-tita-patterns.svg` (`/patrones`) and `logo-tita.png` (share card,
 bouquet download and structured data). The browser icons in `src/app/` use its first letter.
+
+### Type and color
+
+Tokens live in `src/app/globals.css`. Fraunces (`.display`, `font-serif`) is for titles and quotes;
+DM Sans is for everything people read through or operate, prices and forms included. Dusty rose
+(`blush`) and sage are decorative: they do not reach text contrast, so use `clay` for small text accents.
 
 ### Instagram inquiries
 

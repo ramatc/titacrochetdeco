@@ -30,7 +30,7 @@ export default function BouquetPage() {
       <JsonLd data={jsonLdGraph(breadcrumbSchema(breadcrumbs))} />
       <BouquetBuilder>
         <Breadcrumbs items={breadcrumbs} className="pt-6 lg:pt-10" />
-        <h1 className="display mt-5 text-[2.5rem] md:text-[3.25rem]">{bouquetPage.title}</h1>
+        <h1 className="display mt-5 text-detail">{bouquetPage.title}</h1>
         <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-ink-soft">{bouquetPage.lead}</p>
       </BouquetBuilder>
     </>

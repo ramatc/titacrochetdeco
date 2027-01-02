@@ -5,7 +5,7 @@ import { STAGE } from "./layout";
 /* Draws the same sprites as the live preview on a canvas and saves a PNG. */
 
 const SCALE = 2;
-const BACKGROUND = "#faf7f1";
+const BACKGROUND = "#f5f1e8";
 
 const cache = new Map<string, Promise<HTMLImageElement>>();
 
@@ -27,9 +27,9 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 function drawPlaceholder(context: CanvasRenderingContext2D, { width, height, label }: Sprite) {
   context.setLineDash([8, 8]);
-  context.strokeStyle = "#928778";
+  context.strokeStyle = "#857867";
   context.strokeRect(-width / 2, -height / 2, width, height);
-  context.fillStyle = "#6f685f";
+  context.fillStyle = "#625b52";
   context.font = "18px sans-serif";
   context.textAlign = "center";
   context.fillText(`${label} (imagen pendiente)`, 0, 0, width);

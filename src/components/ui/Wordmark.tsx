@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 
-/** TITA logo. */
-export function Wordmark({ className = "" }: { className?: string }) {
+/** Logo of the TITA parent brand. Set its height with `className`; the width follows. */
+export function Wordmark({ className = "h-8" }: { className?: string }) {
   return (
     <Image
       src="/brand/logo-tita.svg"
@@ -11,7 +11,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
       height={349}
       unoptimized
       loading="eager"
-      className={`h-7 w-auto ${className}`}
+      className={`w-auto ${className}`}
     />
   );
 }

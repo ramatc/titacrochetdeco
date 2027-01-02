@@ -30,7 +30,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   aria-current={pathname === item.href ? "page" : undefined}
-                  className="link-underline text-[0.8125rem] tracking-[0.03em] text-ink"
+                  className="link-underline text-sm font-medium text-ink"
                 >
                   {item.label}
                 </Link>
@@ -44,7 +44,7 @@ export function Header() {
             href={instagram.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 text-[0.8125rem] tracking-[0.03em] text-ink lg:inline-flex"
+            className="hidden items-center gap-2 text-sm font-medium text-ink lg:inline-flex"
           >
             <InstagramIcon />
             <span className="link-underline">Instagram</span>

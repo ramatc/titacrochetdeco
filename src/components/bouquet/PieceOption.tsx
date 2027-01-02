@@ -102,7 +102,7 @@ export function PieceOption({ element, config, onUpdate }: PieceOptionProps) {
         )}
       </div>
       <div className="mt-3 flex items-center justify-between gap-1">
-        <h3 className="text-sm">{element.name}</h3>
+        <h3 className="text-sm font-semibold">{element.name}</h3>
         {element.variants.length > 1 && (
           <button
             ref={trigger}
@@ -119,7 +119,7 @@ export function PieceOption({ element, config, onUpdate }: PieceOptionProps) {
           </button>
         )}
       </div>
-      <p className="mt-0.5 text-[0.8125rem] text-ink-soft">
+      <p className="mt-0.5 text-[0.8125rem] font-semibold text-ink-soft">
         {price === null ? "Precio a confirmar" : `${formatAmount(price)} c/u`}
       </p>
 

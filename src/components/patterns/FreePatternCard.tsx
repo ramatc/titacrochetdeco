@@ -15,7 +15,7 @@ export function FreePatternCard({ pattern, priority }: { pattern: FreePattern; p
         sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
         priority={priority}
       />
-      <h3 className="mt-4 text-[0.9375rem] leading-snug text-ink">{pattern.name}</h3>
+      <h3 className="mt-4 text-[0.9375rem] font-semibold leading-snug text-ink">{pattern.name}</h3>
       <p className="mt-1 text-sm leading-relaxed text-ink-soft">{details.join(" · ")}</p>
       <div className="mt-auto pt-4">
         <a

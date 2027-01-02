@@ -4,29 +4,47 @@
  * Tita Crochet — design tokens
  * The products carry the color; the interface gives them air.
  * ~85% neutrals. Accents: moss = action, clay = editorial marks.
+ * Brand palette: ivory (cream), charcoal (ink), sand, dusty rose (blush, TITA Crochet),
+ * sage (TITA Patterns), forest (moss). The other tones derive from those six.
  */
 @theme {
   /* Neutrals */
-  --color-cream: #faf7f1; /* page canvas */
-  --color-linen: #f2ede5; /* secondary surface */
-  --color-sand: #e9e2d6; /* placeholder / pressed surface */
-  --color-line: #e3dcd1; /* hairlines */
-  --color-line-strong: #c9bfb0; /* decorative strokes */
-  --color-line-control: #928778; /* control borders: >= 3:1 on cream and linen */
-  --color-ink: #26231f; /* primary text */
-  --color-ink-soft: #6f685f; /* secondary text */
+  --color-cream: #f5f1e8; /* brand ivory: page canvas */
+  --color-linen: #ece5d8; /* secondary surface */
+  --color-sand: #d8c9b8; /* brand sand: placeholder / pressed surface */
+  --color-line: #d8c9b8; /* hairlines */
+  --color-line-strong: #bda994; /* decorative strokes */
+  --color-line-control: #857867; /* control borders: >= 3:1 on cream and linen */
+  --color-ink: #24221f; /* brand charcoal: primary text */
+  --color-ink-soft: #625b52; /* secondary text */
 
   /* Accents — use sparingly, never together as surfaces */
-  --color-moss: #34483a; /* primary action */
-  --color-moss-deep: #283830; /* primary action hover */
-  --color-clay: #8b4640; /* eyebrows, small editorial marks */
+  --color-moss: #304c3e; /* brand forest: primary action */
+  --color-moss-deep: #233a2f; /* primary action hover */
+  --color-clay: #85504b; /* dusty rose darkened to >= 4.5:1, for eyebrows and small marks */
   --color-mustard: #d2a72c; /* reserved, not used in UI chrome */
-  --color-sage: #b4bea6; /* decorative shapes only */
-  --color-blush: #e6cfc6; /* decorative shapes only */
+  --color-sage: #a0ac96; /* brand sage, TITA Patterns: decorative, never text */
+  --color-blush: #c6a19e; /* brand dusty rose, TITA Crochet: decorative, never text */
 
-  /* Type */
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  /*
+   * Type. Fraunces (serif) is editorial only: page and section titles, quotes.
+   * DM Sans (sans) is everything people read through or operate: copy, navigation,
+   * buttons, prices, forms. Neither loads an italic.
+   */
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-weight-title: 700; /* h1 */
+  --font-weight-heading: 600; /* h2, h3 and other display text */
+
+  --text-hero: clamp(2.5rem, 2.05rem + 2.55vw, 4.75rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.025em;
+
+  /* Title scale, fluid from 390px to 1440px wide */
+  --text-page: clamp(2.375rem, 1.94rem + 2.29vw, 4rem); /* h1 of listing and message pages */
+  --text-detail: clamp(2.125rem, 1.85rem + 1.14vw, 2.875rem); /* h1 beside a photo or a tool */
+  --text-feature: clamp(2.25rem, 1.81rem + 2.29vw, 3.875rem); /* h2 of editorial sections */
+  --text-section: clamp(2.125rem, 1.75rem + 1.52vw, 3.125rem); /* h2 of every other section */
 
   --text-eyebrow: 0.6875rem;
   --text-eyebrow--letter-spacing: 0.16em;
@@ -52,7 +70,6 @@
     background-color: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    letter-spacing: 0.01em;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -114,10 +131,15 @@
 
   .display {
     font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.02;
+    font-weight: var(--font-weight-heading);
+    letter-spacing: -0.015em;
+    line-height: 1.05;
     text-wrap: balance;
+  }
+
+  h1.display,
+  h1 .display {
+    font-weight: var(--font-weight-title);
   }
 
   /* Underline that grows from the left — navigation and quiet links */
@@ -177,7 +199,7 @@
 
   .bouquet-sprite[data-role="piece"],
   .bouquet-sprite[data-role="card"] {
-    filter: drop-shadow(0 0.5cqw 0.7cqw rgb(38 35 31 / 0.32));
+    filter: drop-shadow(0 0.5cqw 0.7cqw rgb(36 34 31 / 0.32));
   }
 
   .bouquet-sprite[data-selected] {

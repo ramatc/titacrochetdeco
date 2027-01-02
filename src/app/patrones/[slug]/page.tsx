@@ -69,8 +69,8 @@ async function PatternContent({ params }: { params: Promise<{ slug: string }> })
           <ProductGallery images={pattern.images} name={pattern.name} />
         </div>
         <div className="lg:col-span-5">
-          <h1 className="display text-[2.5rem] md:text-[3.25rem]">{pattern.headline}</h1>
-          <p className="mt-4 text-lg tabular-nums text-ink">{formatAmount(pattern.price)}</p>
+          <h1 className="display text-detail">{pattern.headline}</h1>
+          <p className="mt-4 text-xl font-semibold tabular-nums text-ink">{formatAmount(pattern.price)}</p>
           <p className="mt-8 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">{pattern.description}</p>
           <dl className="mt-10 border-t border-line">
             {details.map((detail) => (

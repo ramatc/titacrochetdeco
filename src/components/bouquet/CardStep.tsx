@@ -61,14 +61,14 @@ export function CardStep({ config, onUpdate }: CardStepProps) {
       {card.enabled && (
         <>
           <div aria-label="Vista previa de la tarjeta" role="group" className="mt-6 bg-linen p-6 sm:p-10">
-            <div className="mx-auto flex aspect-square max-w-72 flex-col justify-center gap-3 bg-[#fdfcfa] p-7 text-center font-serif text-lg leading-snug shadow-[0_2px_12px_rgb(38_35_31/0.1)]">
+            <div className="mx-auto flex aspect-square max-w-72 flex-col justify-center gap-3 bg-[#fdfcfa] p-7 text-center font-serif text-lg leading-snug shadow-[0_2px_12px_rgb(36_34_31/0.1)]">
               <CardText card={card} empty="Tu mensaje va acá." />
             </div>
           </div>
 
           {designs.length > 1 && (
             <fieldset className="mt-6">
-              <legend className="text-sm">Diseño</legend>
+              <legend className="text-sm font-medium">Diseño</legend>
               <div className="mt-2 grid grid-cols-2 gap-3">
                 {designs.map((design) => (
                   <Choice
@@ -87,7 +87,7 @@ export function CardStep({ config, onUpdate }: CardStepProps) {
           <div className="mt-6 flex flex-col gap-5">
             <div>
               <div className="flex items-baseline justify-between gap-3">
-                <label htmlFor="card-recipient" className="text-sm">Para</label>
+                <label htmlFor="card-recipient" className="text-sm font-medium">Para</label>
                 <Counter id="card-recipient-count" value={card.recipient} max={limits.recipient} />
               </div>
               <input
@@ -101,7 +101,7 @@ export function CardStep({ config, onUpdate }: CardStepProps) {
             </div>
             <div>
               <div className="flex items-baseline justify-between gap-3">
-                <label htmlFor="card-message" className="text-sm">Mensaje</label>
+                <label htmlFor="card-message" className="text-sm font-medium">Mensaje</label>
                 <Counter id="card-message-count" value={card.message} max={limits.message} />
               </div>
               <textarea
@@ -118,7 +118,7 @@ export function CardStep({ config, onUpdate }: CardStepProps) {
             </div>
             <div>
               <div className="flex items-baseline justify-between gap-3">
-                <label htmlFor="card-signature" className="text-sm">Firma (opcional)</label>
+                <label htmlFor="card-signature" className="text-sm font-medium">Firma (opcional)</label>
                 <Counter id="card-signature-count" value={card.signature} max={limits.signature} />
               </div>
               <input

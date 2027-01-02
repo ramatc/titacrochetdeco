@@ -15,7 +15,7 @@ export function CategoryEditorial({ category }: { category: Category }) {
     >
       {category.quote && (
         <figure className="mb-16 max-w-2xl">
-          <blockquote className="display text-[1.5rem] italic leading-snug text-ink md:text-[1.875rem]">
+          <blockquote className="display text-[1.5rem] leading-snug text-ink md:text-[1.875rem]">
             “{category.quote.text}”
           </blockquote>
           {category.quote.author && (

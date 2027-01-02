@@ -21,7 +21,7 @@ export async function SeasonalSection() {
           <div className="lg:col-span-5">
             <h2 id="temporada-title">
               <span className="eyebrow block">{seasonalEvent.eyebrow}</span>
-              <span className="display mt-6 block text-[3.25rem] tabular-nums md:text-[4.5rem]">
+              <span className="display mt-6 block text-feature tabular-nums">
                 <DaysLeft />
               </span>
             </h2>
@@ -32,7 +32,7 @@ export async function SeasonalSection() {
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">
-            <h3 className="text-sm text-ink-soft">{seasonalEvent.productsTitle}</h3>
+            <h3 className="text-sm font-semibold text-ink-soft">{seasonalEvent.productsTitle}</h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 md:gap-x-6">
               {products.map((product) => (
                 <ProductCard key={product.slug} product={product} editorial={false} headingLevel={3} />

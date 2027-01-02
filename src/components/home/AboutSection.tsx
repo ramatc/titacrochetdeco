@@ -62,13 +62,13 @@ export function AboutSection() {
 /** "Why Tita?" — a note pinned under the story. */
 function Note() {
   return (
-    <figure className="relative mt-12 max-w-[30rem] -rotate-1 bg-linen px-6 py-7 shadow-[0_18px_32px_-24px_rgba(38,35,31,0.4)] transition-transform duration-500 ease-(--ease-soft) sm:px-8 [@media(hover:hover)]:hover:rotate-0">
+    <figure className="relative mt-12 max-w-[30rem] -rotate-1 bg-linen px-6 py-7 shadow-[0_18px_32px_-24px_rgba(36,34,31,0.4)] transition-transform duration-500 ease-(--ease-soft) sm:px-8 [@media(hover:hover)]:hover:rotate-0">
       <Tape className="-top-3 left-8 w-20 -rotate-[4deg]" />
       <div className="flex items-stretch gap-5 sm:gap-6">
         <Heart delay={500} weight={4} className="mt-1 w-9 shrink-0 self-start text-clay sm:w-10" />
         <span aria-hidden className="w-px shrink-0 bg-clay/30" />
         <blockquote>
-          <p className="font-serif text-[1.375rem] leading-[1.25] text-ink italic sm:text-[1.5rem]">
+          <p className="font-serif text-[1.375rem] leading-[1.25] text-ink sm:text-[1.5rem]">
             {about.note.lead}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">{about.note.body}</p>
@@ -83,7 +83,7 @@ function Tape({ className }: { className: string }) {
   return (
     <span
       aria-hidden
-      className={`absolute h-6 bg-blush/80 shadow-[0_1px_2px_rgba(38,35,31,0.08)] ${className}`}
+      className={`absolute h-6 bg-blush/80 shadow-[0_1px_2px_rgba(36,34,31,0.08)] ${className}`}
     />
   );
 }

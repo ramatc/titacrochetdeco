@@ -34,7 +34,7 @@ export function CatalogView({ title, lead, products, breadcrumbs, current }: Cat
     <div className="page-container pb-24 pt-10 md:pt-16">
       <header className="max-w-2xl">
         <Breadcrumbs items={breadcrumbs} />
-        <h1 className="display mt-8 text-[3rem] md:text-[4.5rem]">{title}</h1>
+        <h1 className="display mt-8 text-page">{title}</h1>
         <p className="mt-5 text-[0.9375rem] leading-relaxed text-ink-soft">{lead}</p>
         {current?.slug === "ramos-y-flores" && (
           <BouquetLink className="mt-4 text-[0.9375rem] text-ink-soft">¿Querés combinar tus flores?</BouquetLink>
