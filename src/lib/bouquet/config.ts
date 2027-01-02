@@ -1,7 +1,7 @@
 import { cardOptions, defaultStyleId, maxFlowers, wraps } from "@/data/bouquet";
 import type { BouquetCard, BouquetConfig, BouquetElement, BouquetItem, Preset, StyleId } from "@/types/bouquet";
 import { arrange, movePiece, place } from "./layout";
-import { fitsStyle, getElement, isSelectable } from "./options";
+import { fitsStyle, getElement, isComplement, isSelectable } from "./options";
 
 /* Pure operations over a bouquet. */
 
@@ -42,10 +42,7 @@ export const flowerCount = (items: BouquetItem[]): number =>
 
 /** Whether the limits allow one more unit of a piece. */
 export function hasRoom(config: BouquetConfig, element: BouquetElement): boolean {
-  return (
-    (element.kind !== "flower" || flowerCount(config.items) < maxFlowers) &&
-    (element.max === undefined || countOf(config, element.id) < element.max)
-  );
+  return element.kind === "flower" ? flowerCount(config.items) < maxFlowers : !config.items.some(isComplement);
 }
 
 export function canAdd(config: BouquetConfig, elementId: string, variantId: string): boolean {
@@ -61,11 +58,27 @@ export function canAdd(config: BouquetConfig, elementId: string, variantId: stri
 export function addPiece(config: BouquetConfig, elementId: string, variantId: string): BouquetConfig {
   if (!canAdd(config, elementId, variantId)) return config;
   const item = place(config.items, { id: config.nextId, elementId, variantId }, config.styleId);
-  return { ...config, items: [...config.items, item], nextId: config.nextId + 1 };
+  const items = [...config.items, item];
+  // The center is the complement's: flowers make room for it.
+  return { ...config, items: isComplement(item) ? arrange(items, config.styleId, true) : items, nextId: config.nextId + 1 };
 }
 
 export function removeItem(config: BouquetConfig, id: number): BouquetConfig {
-  return { ...config, items: config.items.filter((item) => item.id !== id) };
+  const items = config.items.filter((item) => item.id !== id);
+  const leavesGap = config.items.some((item) => item.id === id && isComplement(item));
+  return { ...config, items: leavesGap ? arrange(items, config.styleId, true) : items };
+}
+
+/** Sets the only complement of the bouquet. `null` takes it out. */
+export function setComplement(config: BouquetConfig, elementId: string | null): BouquetConfig {
+  const current = config.items.find(isComplement);
+  if (elementId === (current?.elementId ?? null)) return config;
+  const base = current ? removeItem(config, current.id) : config;
+  if (elementId === null) return base;
+  const element = getElement(elementId);
+  const variant = element?.variants.find((option) => option.available);
+  if (element?.kind !== "complement" || !variant || !canAdd(base, elementId, variant.id)) return config;
+  return addPiece(base, elementId, variant.id);
 }
 
 export function removeLast(config: BouquetConfig, elementId: string, variantId: string): BouquetConfig {
@@ -79,8 +92,9 @@ export function recolorItem(config: BouquetConfig, id: number, variantId: string
   return { ...config, items: config.items.map((item) => (item.id === id ? { ...item, variantId } : item)) };
 }
 
-/** `x` and `y` are stage units: where the piece's center should end up. */
+/** `x` and `y` are stage units: where the piece's center should end up. The complement stays put. */
 export function moveItem(config: BouquetConfig, id: number, x: number, y: number): BouquetConfig {
+  if (config.items.some((item) => item.id === id && isComplement(item))) return config;
   return { ...config, items: movePiece(config.items, id, x, y) };
 }
 

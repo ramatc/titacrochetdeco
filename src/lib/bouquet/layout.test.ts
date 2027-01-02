@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { elements, maxFlowers, styles } from "@/data/bouquet";
 import { getElement, unitPrice } from "./options";
 import { arrange, compose, crowding, neckline, place, STAGE } from "./layout";
-import { addPiece, emptyConfig, moveItem, removeItem, removeLast } from "./config";
+import { addPiece, emptyConfig, moveItem, removeItem, removeLast, setComplement } from "./config";
 import type { BouquetConfig } from "@/types/bouquet";
 
 const build = (...pieces: [string, string, number][]): BouquetConfig =>
@@ -56,8 +56,8 @@ describe("layout engine", () => {
         expect(sprite.y + sprite.height / 2).toBeLessThanOrEqual(STAGE.height);
       }
     }
-    // Every flower plus both Pascals.
-    expect(config.items).toHaveLength(maxFlowers + 2);
+    // Every flower plus the complement.
+    expect(config.items).toHaveLength(maxFlowers + 1);
   });
 
   it("never buries flowers or leaves in the paper", () => {
@@ -75,12 +75,41 @@ describe("layout engine", () => {
 
   it("keeps complements clear of the paper, over the flowers", () => {
     for (const flowers of [build(["girasol", "amarillo", 1]), build(["girasol", "amarillo", 2], ["rosa", "roja", 3]), mixed()]) {
-      const config = addPiece(addPiece(flowers, "pascal", "verde"), "pascal", "verde");
+      const config = addPiece(flowers, "pascal", "verde");
       const sprites = compose(config);
       const wrap = sprites.find((s) => s.role === "wrap-front")!;
       for (const sprite of sprites.filter((s) => s.label === "camaleón Pascal")) {
         const reach = Math.abs(sprite.x - wrap.x) + sprite.width * 0.35;
         expect(sprite.y + sprite.height * 0.35).toBeLessThanOrEqual(neckline(wrap.x + reach, wrap) + 1);
+      }
+    }
+  });
+
+  const complements = elements.filter((e) => e.kind === "complement").map((e) => e.id);
+  it.each(complements)("keeps %s at the center with the flowers around it", (id) => {
+    for (const flowers of [build(["rosa", "roja", 1]), build(["girasol", "amarillo", 3]), mixed(), build(["rosa", "roja", maxFlowers])]) {
+      // Chosen before, in between or after the flowers.
+      for (const config of [setComplement(flowers, id), addPiece(setComplement(flowers, id), "tulipan", "rojo"), setComplement({ ...flowers, styleId: "silvestre" }, id)]) {
+        const pieces = compose(config).filter((s) => s.role === "piece");
+        const center = pieces.at(-1)!;
+        expect(center.x).toBe(STAGE.width / 2);
+        expect(center.fixed).toBe(true);
+        // It sits on the paper's edge, never floating over the stems.
+        const wrap = compose(config).find((s) => s.role === "wrap-front")!;
+        const gap = neckline(center.x, wrap) - (center.y + center.height / 2);
+        expect(gap).toBeGreaterThan(-0.2 * center.height);
+        expect(gap).toBeLessThan(0.6 * center.height);
+        expect(center.y + center.height * 0.42).toBeCloseTo(neckline(center.x + center.width * 0.45, wrap));
+        const around = pieces.slice(0, -1);
+        for (const flower of around) {
+          expect(flower.fixed).toBeUndefined();
+          const item = config.items.find((i) => i.id === flower.itemId)!;
+          expect(crowding(item, config.items.find((i) => i.id === center.itemId)!)).toBeGreaterThanOrEqual(0.7 - 1e-6);
+        }
+        if (around.length > 3) {
+          expect(Math.min(...around.map((s) => s.x))).toBeLessThan(center.x);
+          expect(Math.max(...around.map((s) => s.x))).toBeGreaterThan(center.x);
+        }
       }
     }
   });

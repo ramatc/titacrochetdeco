@@ -1,7 +1,8 @@
 import { cardOptions, elements, styles } from "@/data/bouquet";
 import type { BouquetConfig, BouquetItem } from "@/types/bouquet";
+import { arrange, place } from "./layout";
 import { emptyConfig, hasRoom, setCard } from "./config";
-import { getElement, getRibbon, getWrap, isSelectable } from "./options";
+import { getElement, getRibbon, getWrap, isComplement, isSelectable } from "./options";
 
 /*
  * Local persistence. Only the configuration is stored, never prices or
@@ -55,14 +56,17 @@ export function restore(raw: string | null): { config: BouquetConfig; dropped: n
   const wrapOk = getWrap(text(saved.wrapId))?.available === true;
   const ribbonOk = saved.ribbonId === null || getRibbon(text(saved.ribbonId))?.available === true;
   const style = styles.find((option) => option.id === saved.styleId && option.approved);
+  const styleId = style?.id ?? base.styleId;
+  // Bouquets saved before the complement was fixed at the center.
+  const offCenter = items.some((item) => isComplement(item) && (item.x !== 0 || item.y !== place([], item, styleId).y || item.dx || item.dy));
   const card = isObject(saved.card) ? saved.card : {};
   const design = cardOptions.designs.find((option) => option.id === card.designId && option.available);
 
   const config = setCard(
     {
       ...base,
-      items,
-      styleId: style?.id ?? base.styleId,
+      items: offCenter ? arrange(items, styleId, true) : items,
+      styleId,
       wrapId: wrapOk ? text(saved.wrapId) : base.wrapId,
       ribbonId: ribbonOk && saved.ribbonId !== null ? text(saved.ribbonId) : null,
       nextId: Math.max(0, ...items.map((item) => item.id)) + 1,

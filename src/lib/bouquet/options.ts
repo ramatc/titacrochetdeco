@@ -10,6 +10,8 @@ export const getElement = (id: string): BouquetElement | undefined =>
 export const getVariant = (elementId: string, variantId: string): ElementVariant | undefined =>
   getElement(elementId)?.variants.find((variant) => variant.id === variantId);
 
+export const isComplement = ({ elementId }: { elementId: string }) => getElement(elementId)?.kind === "complement";
+
 export const getWrap = (id: string) => wraps.find((wrap) => wrap.id === id);
 export const getRibbon = (id: string | null) => ribbons.find((ribbon) => ribbon.id === id);
 export const getStyle = (id: StyleId): BouquetStyle =>

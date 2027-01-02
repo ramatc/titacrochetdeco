@@ -26,7 +26,7 @@ export const bouquetBuilderLinked: boolean = true;
  */
 export const bouquetBuilderPublished: boolean = false;
 
-/** Most flowers in one bouquet. Complements have their own `max`. */
+/** Most flowers in one bouquet, besides its single complement. */
 export const maxFlowers = 8;
 
 /** From this many flowers on, every flower in the bouquet costs `perFlower` less (ARS). */
@@ -150,6 +150,34 @@ export const elements: BouquetElement[] = [
     ],
   },
   {
+    id: "snoopy-corazon",
+    kind: "complement",
+    name: "Snoopy con corazón",
+    productSlug: "snoopy-corazon",
+    price: null,
+    available: true,
+    habit: "companion",
+    width: 225,
+    anchor: { x: 0.5, y: 0.5 },
+    variants: [
+      { id: "rojo", label: "Rojo", singular: "Snoopy con corazón", plural: "Snoopys con corazón", swatch: "#ba1c24", available: true, asset: image("snoopy-corazon", 344, 480) },
+    ],
+  },
+  // The only photo without the heart shows the head clearly, not the body.
+  {
+    id: "snoopy",
+    kind: "complement",
+    name: "Snoopy sin corazón",
+    price: null,
+    available: true,
+    habit: "companion",
+    width: 215,
+    anchor: { x: 0.5, y: 0.5 },
+    variants: [
+      { id: "blanco", label: "Blanco", singular: "Snoopy sin corazón", plural: "Snoopys sin corazón", swatch: "#f5f2ec", available: true, asset: image("snoopy", 480, 420) },
+    ],
+  },
+  {
     id: "pascal",
     kind: "complement",
     name: "Camaleón Pascal",
@@ -157,11 +185,38 @@ export const elements: BouquetElement[] = [
     price: null,
     available: true,
     habit: "companion",
-    width: 215,
+    width: 235,
     anchor: { x: 0.5, y: 0.5 },
-    max: 2,
     variants: [
       { id: "verde", label: "Verde", singular: "camaleón Pascal", plural: "camaleones Pascal", swatch: "#2f9a45", available: true, asset: image("pascal", 480, 267) },
+    ],
+  },
+  {
+    id: "abejita",
+    kind: "complement",
+    name: "Abejita",
+    productSlug: "abejita",
+    price: null,
+    available: true,
+    habit: "companion",
+    width: 195,
+    anchor: { x: 0.5, y: 0.5 },
+    variants: [
+      { id: "amarilla", label: "Amarilla", singular: "abejita", plural: "abejitas", swatch: "#e2c044", available: true, asset: image("abejita", 294, 480) },
+    ],
+  },
+  {
+    id: "hombre-arana",
+    kind: "complement",
+    name: "Hombre Araña",
+    productSlug: "hombre-arana",
+    price: null,
+    available: true,
+    habit: "companion",
+    width: 185,
+    anchor: { x: 0.5, y: 0.5 },
+    variants: [
+      { id: "rojo", label: "Rojo", singular: "Hombre Araña", plural: "Hombres Araña", swatch: "#ba1c24", available: true, asset: image("hombre-arana", 283, 480) },
     ],
   },
 ];

@@ -9,13 +9,13 @@ fotos definitivas y la medida de la tarjeta. Falta también una prueba en teléf
 
 | Funcionalidad | Estado | Detalle |
 | --- | --- | --- |
-| Selección, eliminación y cantidades | Completa | Hasta 8 flores y, aparte, 2 Pascal |
+| Selección, eliminación y cantidades | Completa | Hasta 8 flores y un complemento en el centro |
 | Variantes de color | Completa | Cuatro tulipanes. El resto tiene un solo color con foto |
 | Composición automática | Completa | Las piezas conservan su lugar relativo; ver "Estabilidad" |
 | Movimiento individual | Completa | Mouse, táctil emulado y teclado. Estaba defectuosa |
 | Deshacer y rehacer | Completa | 50 pasos. El texto de la tarjeta no forma parte del historial |
 | Envoltorios y lazos | Parcial | Funciona; faltan el costo del kraft y las fotos |
-| Complementos y amigurumis | Parcial | Funciona; solo está Pascal |
+| Complementos y amigurumis | Completa | Cinco, fijos en el centro; faltan dos precios |
 | Dedicatoria con costo adicional | Parcial | El texto y la suma funcionan; falta el costo |
 | Impresión de la dedicatoria | Parcial | Probada con una medida de ejemplo; oculta hasta tener la real |
 | Precios e importes pendientes | Completa | Lo que no tiene precio figura "a confirmar" y no se suma |

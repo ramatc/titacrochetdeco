@@ -1,19 +1,20 @@
 "use client";
 
 import { Expand, Redo2, Undo2, X } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/Button";
 import { pillClasses } from "@/components/ui/Pill";
 import { bouquetBuilderPublished, flowerDiscount, maxFlowers, presets, ribbons, styles, wraps } from "@/data/bouquet";
-import { applyPreset, isEmpty, emptyConfig, flowerCount, moveItem, recolorItem, removeItem, setStyle, tidy } from "@/lib/bouquet/config";
+import { applyPreset, isEmpty, emptyConfig, flowerCount, moveItem, recolorItem, removeItem, setComplement, setStyle, tidy } from "@/lib/bouquet/config";
 import { bouquetReducer, initialState } from "@/lib/bouquet/history";
 import { compose } from "@/lib/bouquet/layout";
-import { getElement, getVariant } from "@/lib/bouquet/options";
+import { getElement, getVariant, isComplement, unitPrice } from "@/lib/bouquet/options";
 import { estimate } from "@/lib/bouquet/pricing";
 import { elementsOf, restore, serialize, STORAGE_KEY } from "@/lib/bouquet/storage";
 import { describeBouquet } from "@/lib/bouquet/summary";
 import { formatAmount } from "@/lib/format";
-import type { BouquetConfig } from "@/types/bouquet";
+import type { Asset, BouquetConfig } from "@/types/bouquet";
 import { BouquetPreview } from "./BouquetPreview";
 import { CardStep } from "./CardStep";
 import { Choice } from "./Choice";
@@ -36,6 +37,12 @@ const swatchSample = (color: string) => (
 );
 
 /** `children` is the server-rendered page heading. */
+const complementSample = (asset?: Asset) => (
+  <span aria-hidden="true" className="relative block aspect-square border-b border-line bg-linen">
+    {asset?.src && <Image src={asset.src} alt="" fill unoptimized className="object-contain p-4" />}
+  </span>
+);
+
 export function BouquetBuilder({ children }: { children: ReactNode }) {
   const [{ past, present: config, future, notice }, dispatch] = useReducer(bouquetReducer, undefined, initialState);
   const [stepIndex, setStepIndex] = useState(0);
@@ -91,6 +98,7 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
   const step = steps[stepIndex];
   const count = config.items.length;
   const full = flowerCount(config.items) >= maxFlowers;
+  const complement = config.items.find(isComplement);
   const approvedStyles = styles.filter((style) => style.approved);
   const selected = config.items.find((item) => item.id === selectedId);
   const selectedElement = selected && getElement(selected.elementId);
@@ -350,11 +358,30 @@ export function BouquetBuilder({ children }: { children: ReactNode }) {
 
           {step.id === "complementos" && (
             <>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-                {elementsOf("complement").map((element) => (
-                  <PieceOption key={element.id} element={element} config={config} onUpdate={update} />
-                ))}
-              </ul>
+              <fieldset>
+                <legend className="text-sm text-ink-soft">Va uno por ramo, siempre en el centro.</legend>
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <Choice
+                    name="complement"
+                    label="Sin complemento"
+                    checked={complement === undefined}
+                    sample={complementSample()}
+                    onSelect={() => update((current) => setComplement(current, null))}
+                  />
+                  {elementsOf("complement").map((element) => (
+                    <Choice
+                      key={element.id}
+                      name="complement"
+                      label={element.name}
+                      price={unitPrice(element)}
+                      disabled={!element.available}
+                      checked={complement?.elementId === element.id}
+                      sample={complementSample(element.variants[0].asset)}
+                      onSelect={() => update((current) => setComplement(current, element.id))}
+                    />
+                  ))}
+                </div>
+              </fieldset>
               <p className="mt-6 text-sm text-ink-soft">¿Imaginás otro personaje? Contanos en la consulta.</p>
             </>
           )}

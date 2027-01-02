@@ -44,7 +44,7 @@ export function BouquetPreview({ sprites, description, selectedId = null, onSele
     return start ? { dx: (event.clientX - start.x) * unit, dy: (event.clientY - start.y) * unit } : { dx: 0, dy: 0 };
   };
 
-  const pieceHandlers = (id: number) => ({
+  const pieceHandlers = (id: number, fixed = false) => ({
     onPointerDown: (event: PointerEvent<HTMLDivElement>) => {
       if (event.button !== 0) return;
       gesture.current = { id, x: event.clientX, y: event.clientY, moved: false };
@@ -53,7 +53,7 @@ export function BouquetPreview({ sprites, description, selectedId = null, onSele
     },
     onPointerMove: (event: PointerEvent<HTMLDivElement>) => {
       const start = gesture.current;
-      if (!start || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+      if (fixed || !start || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
       if (!start.moved && Math.hypot(event.clientX - start.x, event.clientY - start.y) < DRAG_THRESHOLD) return;
       start.moved = true;
       setDrag({ id, ...offset(event) });
@@ -116,13 +116,13 @@ export function BouquetPreview({ sprites, description, selectedId = null, onSele
             data-role={sprite.role}
             data-selected={(interactive && selectedId === itemId) || undefined}
             data-moving={moving || undefined}
-            className={`bouquet-sprite ${interactive ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
+            className={`bouquet-sprite ${interactive ? (sprite.fixed ? "cursor-pointer" : "cursor-grab active:cursor-grabbing") : "pointer-events-none"}`}
             style={{
               zIndex: depth,
               width: `${(sprite.width / STAGE.width) * 100}cqw`,
               height: `${(sprite.height / STAGE.width) * 100}cqw`,
               transform: `translate(${(x / STAGE.width) * 100}cqw, ${(y / STAGE.width) * 100}cqw) translate(-50%, -50%) rotate(${sprite.rotation}deg)`,
-              touchAction: interactive && selectedId === itemId ? "none" : undefined,
+              touchAction: interactive && !sprite.fixed && selectedId === itemId ? "none" : undefined,
             }}
             {...(interactive
               ? {
@@ -133,7 +133,7 @@ export function BouquetPreview({ sprites, description, selectedId = null, onSele
                   tabIndex: itemId === tabStop ? 0 : -1,
                   onFocus: () => setFocusedId(itemId),
                   onKeyDown: onKeyDown(itemId),
-                  ...pieceHandlers(itemId),
+                  ...pieceHandlers(itemId, sprite.fixed),
                 }
               : {})}
           >

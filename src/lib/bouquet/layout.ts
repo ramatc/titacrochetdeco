@@ -1,6 +1,6 @@
 import { cardOptions, stemAsset } from "@/data/bouquet";
 import type { BouquetConfig, BouquetItem, Sprite, StyleId } from "@/types/bouquet";
-import { getElement, getRibbon, getStyle, getVariant, getWrap } from "./options";
+import { isComplement, getElement, getRibbon, getStyle, getVariant, getWrap } from "./options";
 
 /*
  * Bouquet composition engine. Pure and deterministic: no DOM, no randomness.
@@ -69,17 +69,18 @@ function target(piece: Piece, count: number, variation: number) {
     const side = piece.id % 2 ? -1 : 1;
     return { x: side * reach * (0.6 + 0.3 * wobble(piece.id, 1)), y: -reach * 1.6 };
   }
-  if (habit === "companion") return { x: 0, y: reach * 0.1 };
   return { x: 0, y: count === 0 ? 0 : wobble(piece.id, 2) * variation };
 }
+
+/** Flowers may tuck behind the complement, but stay recognizable. */
+const COMPLEMENT_SPACING = 0.7;
 
 /** Finds a free position for a new piece. Existing pieces never move. */
 export function place(others: BouquetItem[], piece: Piece, styleId: StyleId): BouquetItem {
   const style = getStyle(styleId);
-  const isCompanion = getElement(piece.elementId)?.habit === "companion";
-  // Complements lie over the flowers, but still leave them recognizable.
-  const spacingTo = (other: BouquetItem) =>
-    isCompanion && getElement(other.elementId)?.habit !== "companion" ? 0.45 : style.spacing;
+  // Below the flowers' center, so they close in over it. `compose` rests it on the paper.
+  if (isComplement(piece)) return { ...piece, x: 0, y: Math.round(pieceSize(piece).height * 0.35) };
+  const spacingTo = (other: BouquetItem) => (isComplement(other) ? COMPLEMENT_SPACING : style.spacing);
   const goal = target(piece, others.length, style.variation);
   let best: BouquetItem | null = null;
   let bestCost = Infinity;
@@ -108,14 +109,19 @@ export function place(others: BouquetItem[], piece: Piece, styleId: StyleId): Bo
   return best ?? { ...piece, x: goal.x, y: goal.y };
 }
 
-/** Places every piece again from scratch, focal flowers first. */
-export function arrange(items: BouquetItem[], styleId: StyleId): BouquetItem[] {
+/**
+ * Places every piece again: the complement at the center, then focal flowers
+ * first. `keepMoved` respects the flowers placed by hand.
+ */
+export function arrange(items: BouquetItem[], styleId: StyleId, keepMoved = false): BouquetItem[] {
+  const isKept = (item: BouquetItem) => keepMoved && !isComplement(item) && item.dx !== undefined;
   const area = (item: BouquetItem) => pieceSize(item).width * pieceSize(item).height;
   const placed = [...items]
-    .sort((a, b) => area(b) - area(a) || a.id - b.id)
+    .filter((item) => !isKept(item))
+    .sort((a, b) => Number(isComplement(b)) - Number(isComplement(a)) || area(b) - area(a) || a.id - b.id)
     .reduce<BouquetItem[]>(
       (done, { id, elementId, variantId }) => [...done, place(done, { id, elementId, variantId }, styleId)],
-      [],
+      items.filter(isKept),
     );
   return items.map((item) => placed.find((p) => p.id === item.id) ?? item);
 }
@@ -140,7 +146,7 @@ function clusterFrame(items: BouquetItem[]) {
   // Small bouquets are centered exactly. In bigger ones, recentering only for
   // clear imbalances keeps pieces still.
   const middle = (Math.min(...boxes.map((b) => b.left)) + Math.max(...boxes.map((b) => b.right))) / 2;
-  const centerX = items.length === 0 ? 0 : items.length < 6 ? middle : Math.trunc(middle / STEP) * STEP;
+  const centerX = items.length === 0 || items.some(isComplement) ? 0 : items.length < 6 ? middle : Math.trunc(middle / STEP) * STEP;
   const reach = 2 * Math.max(right - centerX, centerX - left);
 
   const fit = (scale: number) => {
@@ -149,12 +155,9 @@ function clusterFrame(items: BouquetItem[]) {
     // Small bouquets are shown closer, so they never look lost on the stage.
     const zoom = Math.min(2, 1 / wrap);
     // Lower the cluster until its first piece rests on the paper's edge.
-    const rest = items.map((item) => {
-      const { width, height } = pieceSize(item);
-      // Flowers may tuck into the paper; complements show their whole width.
-      const halfWidth = getElement(item.elementId)?.habit === "companion" ? width * 0.4 : 0;
-      const edge = TIE.y - NECK.rise * wrap - (Math.abs(item.x - centerX) + halfWidth) * scale * NECK.slope;
-      return edge - (item.y + height * 0.4) * scale;
+    const rest = items.filter((item) => !isComplement(item)).map((item) => {
+      const edge = TIE.y - NECK.rise * wrap - Math.abs(item.x - centerX) * scale * NECK.slope;
+      return edge - (item.y + pieceSize(item).height * 0.4) * scale;
     });
     const lowest = Math.min(TIE.y, ...rest);
     // Raise the flowers into the opening when there is empty paper above them.
@@ -230,11 +233,13 @@ export function compose(config: BouquetConfig): Sprite[] {
     const variant = getVariant(item.elementId, item.variantId);
     if (!element || !variant) continue;
 
-    const moved = item.dx !== undefined || item.dy !== undefined;
-    const center = moved ? contain(item, toStage(spot(item))) : toStage(item);
     const natural = pieceSize(item);
     const width = natural.width * size;
     const height = natural.height * size;
+    const moved = item.dx !== undefined || item.dy !== undefined;
+    const center = isComplement(item)
+      ? { x: tie.x, y: neckline(tie.x + width * 0.45, { ...wrapCenter, ...wrapSize }) - height * 0.42 }
+      : moved ? contain(item, toStage(spot(item))) : toStage(item);
     const lean = (Math.atan2(center.x - tie.x, tie.y - center.y) * 180) / Math.PI;
     const rotation = {
       face: lean * 0.4 + wobble(item.id, 4) * 14,
@@ -299,6 +304,7 @@ export function compose(config: BouquetConfig): Sprite[] {
         height,
         rotation,
         itemId: item.id,
+        ...(element.kind === "complement" ? { fixed: true } : {}),
       },
       // Lower pieces are closer to the viewer; complements always stay visible.
       depth: spot(item).y + (element.layer ?? 0) + (element.kind === "complement" ? 10_000 : 0),

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { cardOptions, elements, presets, ribbons, wraps } from "@/data/bouquet";
-import { addPiece, applyPreset, countOf, emptyConfig, isEmpty, moveItem, recolorItem, setCard, tidy } from "./config";
+import { addPiece, applyPreset, countOf, emptyConfig, isEmpty, moveItem, recolorItem, removeItem, setCard, setComplement, tidy } from "./config";
 import { estimate } from "./pricing";
 import { detailText, inquiryText } from "./summary";
 import { restore, serialize } from "./storage";
@@ -19,10 +19,10 @@ describe("pieces", () => {
   it("stops at the bouquet and per-piece limits", () => {
     const full = add(add(emptyConfig(), "rosa", "roja", 5), "girasol", "amarillo", 5);
     expect(full.items).toHaveLength(8);
-    expect(countOf(add(emptyConfig(), "pascal", "verde", 5), "pascal")).toBe(2);
-    // Complements do not take the place of a flower, in either order.
-    expect(add(full, "pascal", "verde", 2).items).toHaveLength(10);
-    expect(add(add(emptyConfig(), "pascal", "verde", 2), "rosa", "roja", 30).items).toHaveLength(10);
+    expect(countOf(add(emptyConfig(), "pascal", "verde", 5), "pascal")).toBe(1);
+    // The complement does not take the place of a flower, in either order.
+    expect(add(full, "pascal", "verde", 2).items).toHaveLength(9);
+    expect(add(add(emptyConfig(), "pascal", "verde", 1), "rosa", "roja", 30).items).toHaveLength(9);
   });
 
   it("ignores unknown and unavailable options", () => {
@@ -47,6 +47,50 @@ describe("pieces", () => {
   });
 });
 
+describe("complement", () => {
+  const complements = elements.filter((element) => element.kind === "complement");
+  const chosen = (config: ReturnType<typeof emptyConfig>) =>
+    config.items.filter((item) => complements.some(({ id }) => id === item.elementId));
+
+  it("offers only the ones Tita confirmed", () => {
+    expect(complements.map(({ id }) => id)).toEqual(["snoopy-corazon", "snoopy", "pascal", "abejita", "hombre-arana"]);
+    for (const { variants } of complements) expect(existsSync(`public${variants[0].asset.src}`)).toBe(true);
+  });
+
+  it("holds one, replaced by the next choice and removable", () => {
+    const first = setComplement(add(emptyConfig(), "rosa", "roja", 4), "pascal");
+    const second = setComplement(first, "abejita");
+    expect(chosen(second).map((item) => item.elementId)).toEqual(["abejita"]);
+    expect(countOf(second, "rosa")).toBe(4);
+    expect(setComplement(second, null).items).toHaveLength(4);
+    expect(setComplement(second, "abejita")).toBe(second);
+    expect(setComplement(second, "girasol")).toBe(second);
+  });
+
+  it("cannot be moved away from the center", () => {
+    const config = setComplement(add(emptyConfig(), "rosa", "roja", 3), "pascal");
+    expect(moveItem(config, chosen(config)[0].id, 200, 200)).toBe(config);
+  });
+
+  it("keeps hand-placed flowers when it comes and goes", () => {
+    const moved = moveItem(add(emptyConfig(), "rosa", "roja", 4), 1, 300, 300);
+    const withIt = setComplement(moved, "snoopy");
+    expect(withIt.items.find((item) => item.id === 1)).toEqual(moved.items[0]);
+    expect(removeItem(withIt, chosen(withIt)[0].id).items[0]).toEqual(moved.items[0]);
+  });
+
+  it("recenters and trims complements saved with the old rules", () => {
+    const saved = JSON.parse(serialize(setComplement(add(emptyConfig(), "rosa", "roja", 3), "pascal")));
+    const pascal = saved.config.items.at(-1);
+    Object.assign(pascal, { x: 180, y: -90, dx: 40, dy: 10 });
+    saved.config.items.push({ ...pascal, id: 50 });
+    const result = restore(JSON.stringify(saved))!;
+    expect(chosen(result.config)).toEqual([{ id: pascal.id, elementId: "pascal", variantId: "verde", x: 0, y: expect.any(Number) }]);
+    expect(result.config.items).toEqual(setComplement(add(emptyConfig(), "rosa", "roja", 3), "pascal").items);
+    expect(result.dropped).toBe(1);
+  });
+});
+
 describe("estimate", () => {
   it("multiplies quantities by unit prices and groups variants", () => {
     const config = add(add(emptyConfig(), "girasol", "amarillo", 2), "rosa", "roja", 1);
@@ -63,8 +107,8 @@ describe("estimate", () => {
   });
 
   it("does not count complements towards the discount", () => {
-    const config = add(add(emptyConfig(), "rosa", "roja", 2), "pascal", "verde", 2);
-    expect(estimate(config)).toMatchObject({ discount: 0, total: 2 * 12500 + 2 * 14000 });
+    const config = add(add(emptyConfig(), "rosa", "roja", 2), "pascal", "verde", 1);
+    expect(estimate(config)).toMatchObject({ discount: 0, total: 2 * 12500 + 14000 });
   });
 
   it("only takes money off flowers with a known price", () => {

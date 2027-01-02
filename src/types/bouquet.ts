@@ -37,7 +37,7 @@ export type ElementVariant = {
  * - face: open flower seen from the front, turns freely
  * - bud: upright head that leans with its stem
  * - spike: tall and thin, prefers the upper edge
- * - companion: complement, stays in front and near the center
+ * - companion: complement, fixed at the center, in front of the flowers
  */
 export type Habit = "face" | "bud" | "spike" | "companion";
 
@@ -62,8 +62,6 @@ export type BouquetElement = {
   foliage?: { asset: Asset; width: number; offset: number; side?: number };
   /** Styles this piece works with. Omit for all of them. */
   styles?: StyleId[];
-  /** Most units allowed in one bouquet. Flowers also share `maxFlowers`. */
-  max?: number;
 };
 
 export type BouquetStyle = {
@@ -166,4 +164,6 @@ export type Sprite = {
   rotation: number;
   /** Set on pieces, so the preview can select them. */
   itemId?: number;
+  /** The visitor cannot move it. */
+  fixed?: boolean;
 };

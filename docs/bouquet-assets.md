@@ -5,8 +5,8 @@ provisorias: los recortes salen de fotos reales del catálogo; el papel, las cin
 y los tallos están dibujados y no son fotos de los materiales de Tita.
 
 **Resumen de lo que falta:** 18 imágenes dibujadas para reemplazar por fotos (2 del papel kraft, 2 del tul, 12
-cintas, tarjeta y tallo), 13 recortes provisorios para mejorar, 2 precios (florcita y papel
-kraft) y la medida de la tarjeta. El estado general está en
+cintas, tarjeta y tallo), 17 recortes provisorios para mejorar, 4 precios (florcita, papel
+kraft, abejita y Snoopy sin corazón) y la medida de la tarjeta. El estado general está en
 [`bouquet-mvp-report.md`](bouquet-mvp-report.md).
 
 ## Cómo sacar las fotos
@@ -38,6 +38,10 @@ kraft) y la medida de la tarjeta. El estado general está en
 | `lavanda` | Recorte de `ramo-personalizado-2.jpg` | Foto propia |
 | `flor-shrek` | Recorte de `girasol-sonriente-1.jpg` | Foto propia |
 | `pascal` | Recorte de `camaleon-pascal-1.jpg` | Foto sin la mano |
+| `snoopy-corazon` | Recorte de `snoopy-corazon-3.jpg` | Foto propia |
+| `snoopy` | Recorte de `snoopy-con-ramito-1.jpg`, solo la cabeza | Foto de cuerpo entero, sin corazón ni ramito |
+| `abejita` | Recorte de `abejita-1.jpg` | Foto propia |
+| `hombre-arana` | Recorte de `hombre-arana-2.jpg` | Foto propia |
 | `hojas`, `hoja-tulipan` | Recortes; la segunda con el verde ajustado | Foto propia |
 | `tallo` | Dibujado | Foto de un tallo recto |
 | `papel-kraft-atras` / `-frente` | Dibujado | Foto del papel armado, en dos capas |
@@ -60,12 +64,12 @@ abertura del frente forma una V que empieza un 10 % más arriba de ese punto.
 - **Colores:** la ficha de la rosa dice "otros colores a elección", pero solo hay fotos de la roja.
 - **Estilos:** solo se ofrece el clásico. Redondo y silvestre están listos; se activan con
   `approved: true`.
-- **Cantidad máxima:** 8 flores por ramo (confirmado, `maxFlowers`). Los complementos no cuentan: tienen
-  su propio máximo.
+- **Cantidad máxima:** 8 flores por ramo (confirmado, `maxFlowers`). El complemento no cuenta.
 - **Tarjeta:** medida impresa y margen (`printSize`). Hasta tenerlos no aparece "Imprimir
   dedicatoria". Los límites de texto (180 caracteres, 6 renglones) son provisorios.
-- **Tamaños:** confirmar las proporciones entre flores (`width`) y el máximo de 2 Pascal por ramo.
-- **Complementos:** solo está Pascal. Sumar los que se puedan incluir en un ramo.
+- **Tamaños:** confirmar las proporciones entre flores (`width`) y de los complementos.
+- **Complementos:** Snoopy con o sin corazón, camaleón, abejita y Hombre Araña (confirmado). Van fijos en
+  el centro, uno por ramo. Los precios salen del catálogo: confirmar que valgan para el tamaño del ramo.
 
 ## Para publicar
 
