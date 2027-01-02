@@ -10,7 +10,7 @@ export const contentType = "image/png";
 const logo = await readFile(join(process.cwd(), "public/brand/logo-tita.png"));
 const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
-/** Share card with the full Tita logo (rabbit + wordmark) beside the tagline. */
+/** Share card with the Tita logo beside the tagline. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -27,7 +27,7 @@ export default function OpengraphImage() {
           color: "#26231f",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 680 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 624 }}>
           <div style={{ fontSize: 72, lineHeight: 1.05 }}>
             Pequeñas cosas, tejidas para quedarse.
           </div>
@@ -35,9 +35,9 @@ export default function OpengraphImage() {
             Ramos, flores y amigurumis hechos a mano · @titacrochetdeco
           </div>
         </div>
-        {/* Source is 479x718; keep the aspect ratio. next/image does not work inside ImageResponse. */}
+        {/* Source is 1200x425; keep the aspect ratio. next/image does not work inside ImageResponse. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} alt="" width={320} height={480} />
+        <img src={logoSrc} alt="" width={320} height={113} />
       </div>
     ),
     size,

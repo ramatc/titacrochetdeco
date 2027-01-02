@@ -30,8 +30,6 @@ export const site = {
   },
   shipping: "Envíos a todo el país",
   logo: "/brand/logo-tita.png",
-  /** Rabbit isotype shown next to the wordmark. Set to null to hide it. */
-  isotype: "/brand/isotipo.png" as string | null,
 } as const;
 
 export const instagram = {

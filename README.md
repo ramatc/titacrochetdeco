@@ -41,8 +41,8 @@ The first image of a product is its grid cover. `cardFormat` (`portrait`, `squar
 
 ### Logo
 
-Set `site.isotype` in `src/content/site.ts` to the rabbit isotype file
-(e.g. `/brand/isotipo.svg`) to show it next to the `TITA` wordmark.
+The logo lives in `public/brand/`: `logo-tita.svg` (header and footer) and `logo-tita.png` (share card,
+bouquet download and structured data). The browser icons in `src/app/` use its first letter.
 
 ### Instagram inquiries
 
