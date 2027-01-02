@@ -34,3 +34,4 @@ Quoted from the owner's brief (2027-01-02).
 - Checks: build, lint, tsc, 118 tests; no horizontal overflow at 320/360/390/768/1024/1440 on home, catalog, product, builder and patterns; builder walked through to the summary at 390 and 1280; focus ring visible on the first 25 tab stops of home, catalog, builder and patterns.
 - Not covered: the share image title still uses the default `next/og` font (Fraunces would need a font file in the repo); pattern detail and purchase pages were not checked visually.
 - Next: owner tests locally, then commit and push.
+- 2027-01-02 Stages 1 and 2 published (`322e4a0`). Owner then asked: "Corregi la imagen para compartir que me dijiste". The share image now uses Fraunces and DM Sans from static TTFs in `src/assets/fonts/`.
