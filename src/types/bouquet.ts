@@ -62,7 +62,7 @@ export type BouquetElement = {
   foliage?: { asset: Asset; width: number; offset: number; side?: number };
   /** Styles this piece works with. Omit for all of them. */
   styles?: StyleId[];
-  /** Most units allowed in one bouquet. Omit when only the total applies. */
+  /** Most units allowed in one bouquet. Flowers also share `maxFlowers`. */
   max?: number;
 };
 

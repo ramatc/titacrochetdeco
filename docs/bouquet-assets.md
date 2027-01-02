@@ -4,9 +4,9 @@ La página funciona, y está enlazada desde el sitio, con un aviso de "En prepar
 provisorias: los recortes salen de fotos reales del catálogo; el papel, las cintas, la tarjeta
 y los tallos están dibujados y no son fotos de los materiales de Tita.
 
-**Resumen de lo que falta:** 16 imágenes dibujadas para reemplazar por fotos (2 del papel kraft, 12
-cintas, tarjeta y tallo), 13 recortes provisorios para mejorar, 4 precios (florcita, papel, cinta y
-tarjeta) y la medida de la tarjeta. El estado general está en
+**Resumen de lo que falta:** 18 imágenes dibujadas para reemplazar por fotos (2 del papel kraft, 2 del tul, 12
+cintas, tarjeta y tallo), 13 recortes provisorios para mejorar, 2 precios (florcita y papel
+kraft) y la medida de la tarjeta. El estado general está en
 [`bouquet-mvp-report.md`](bouquet-mvp-report.md).
 
 ## Cómo sacar las fotos
@@ -41,6 +41,7 @@ tarjeta) y la medida de la tarjeta. El estado general está en
 | `hojas`, `hoja-tulipan` | Recortes; la segunda con el verde ajustado | Foto propia |
 | `tallo` | Dibujado | Foto de un tallo recto |
 | `papel-kraft-atras` / `-frente` | Dibujado | Foto del papel armado, en dos capas |
+| `tul-blanco-atras` / `-frente` | Dibujado | Ídem, con transparencia parcial |
 | `cinta-*` (12 colores) | Dibujadas; todas salen de la roja | Foto de la cinta atada, en cada color |
 | `tarjeta` | Dibujada | Diseño real de la tarjeta |
 
@@ -49,16 +50,18 @@ abertura del frente forma una V que empieza un 10 % más arriba de ese punto.
 
 ## Definiciones de Tita
 
-- **Papel:** solo kraft, con una hoja blanca por dentro (confirmado). La cinta puede ser de cualquier color: se ofrecen 12 y se
+- **Envoltorio:** el único papel es kraft, con una hoja blanca por dentro (confirmado); también hay tul blanco. La cinta puede ser de cualquier color: se ofrecen 12 y se
   agregan más en `ribbons`, dentro de `src/data/bouquet.ts`, con su imagen `cinta-<id>.webp`.
+- **Descuento:** con 3 flores o más, $1.000 menos por cada flor (confirmado, `flowerDiscount`).
 - **Precios unitarios:** confirmar girasol $11.000, tulipán $8.500, rosa $12.500, lavanda $3.000,
   margarita $7.000, Flor Shrek $14.000 y Pascal $14.000. Falta la florcita blanca.
-- **Papel, cinta y tarjeta:** decir si están incluidos (`price: 0`) o cuánto suman. Hoy figuran
-  "a confirmar".
+- **Extras:** tul $1.000, cinta $1.000 y tarjeta $1.500 (confirmados). Falta el papel kraft: decir si está
+  incluido (`price: 0`) o cuánto suma. Hoy figura "a confirmar".
 - **Colores:** la ficha de la rosa dice "otros colores a elección", pero solo hay fotos de la roja.
 - **Estilos:** solo se ofrece el clásico. Redondo y silvestre están listos; se activan con
   `approved: true`.
-- **Cantidad máxima:** 24 piezas es el límite de la vista previa, no una regla comercial.
+- **Cantidad máxima:** 8 flores por ramo (confirmado, `maxFlowers`). Los complementos no cuentan: tienen
+  su propio máximo.
 - **Tarjeta:** medida impresa y margen (`printSize`). Hasta tenerlos no aparece "Imprimir
   dedicatoria". Los límites de texto (180 caracteres, 6 renglones) son provisorios.
 - **Tamaños:** confirmar las proporciones entre flores (`width`) y el máximo de 2 Pascal por ramo.

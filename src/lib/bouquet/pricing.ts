@@ -1,17 +1,19 @@
-import { cardOptions, elements } from "@/data/bouquet";
+import { cardOptions, elements, flowerDiscount } from "@/data/bouquet";
 import type { BouquetConfig } from "@/types/bouquet";
-import { countOf } from "./config";
+import { countOf, flowerCount } from "./config";
 import { getRibbon, getWrap, unitPrice } from "./options";
 
 export type EstimateLine = {
   id: string;
   label: string;
-  /** `null` = to be confirmed by Tita, never free. */
+  /** `null` = to be confirmed by Tita, never free. Negative for discounts. */
   amount: number | null;
 };
 
 export type Estimate = {
   lines: EstimateLine[];
+  /** Amount taken off for the number of flowers, already in `total`. */
+  discount: number;
   /** Sum of the known amounts only. */
   total: number;
   /** Labels of the lines without a price. */
@@ -39,15 +41,27 @@ export function pieceCounts(config: BouquetConfig): PieceCount[] {
   );
 }
 
+export const discountLabel = `Descuento por ${flowerDiscount.from} flores o más`;
+
+/** Every flower counts to reach the discount; only priced ones get it. */
+function discountFor(config: BouquetConfig, pieces: PieceCount[]): number {
+  if (flowerCount(config.items) < flowerDiscount.from) return 0;
+  return pieces
+    .filter((piece) => piece.kind === "flower" && piece.unit !== null)
+    .reduce((sum, piece) => sum + piece.quantity * flowerDiscount.perFlower, 0);
+}
+
 export function estimate(config: BouquetConfig): Estimate {
   const pieces = pieceCounts(config);
-  if (pieces.length === 0) return { lines: [], total: 0, pending: [] };
+  if (pieces.length === 0) return { lines: [], discount: 0, total: 0, pending: [] };
 
   const lines: EstimateLine[] = pieces.map(({ id, label, quantity, unit }) => ({
     id,
     label,
     amount: unit === null ? null : unit * quantity,
   }));
+  const discount = discountFor(config, pieces);
+  if (discount > 0) lines.push({ id: "discount", label: discountLabel, amount: -discount });
   const wrap = getWrap(config.wrapId);
   if (wrap) lines.push({ id: "wrap", label: wrap.name, amount: wrap.price });
   const ribbon = getRibbon(config.ribbonId);
@@ -56,6 +70,7 @@ export function estimate(config: BouquetConfig): Estimate {
 
   return {
     lines,
+    discount,
     total: lines.reduce((sum, line) => sum + (line.amount ?? 0), 0),
     pending: lines.filter((line) => line.amount === null).map((line) => line.label),
   };

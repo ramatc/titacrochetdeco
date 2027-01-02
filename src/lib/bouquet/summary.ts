@@ -2,7 +2,7 @@ import { styles } from "@/data/bouquet";
 import { formatAmount } from "@/lib/format";
 import type { BouquetConfig } from "@/types/bouquet";
 import { getRibbon, getStyle, getWrap } from "./options";
-import { estimate, pieceCounts } from "./pricing";
+import { discountLabel, estimate, pieceCounts } from "./pricing";
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
@@ -11,6 +11,11 @@ export function priceText(config: BouquetConfig): string {
   if (total === 0) return "a confirmar";
   const amount = formatAmount(total);
   return pending.length ? `${amount} + a confirmar: ${pending.map(lowerFirst).join(", ")}` : amount;
+}
+
+function discountText(config: BouquetConfig): string[] {
+  const { discount } = estimate(config);
+  return discount > 0 ? [`${discountLabel}: ${formatAmount(-discount)}`] : [];
 }
 
 function body(config: BouquetConfig): string[] {
@@ -34,6 +39,7 @@ export function inquiryText(config: BouquetConfig): string {
     ...body(config),
     `Dedicatoria: ${config.card.enabled ? "incluida" : "sin tarjeta"}`,
     "",
+    ...discountText(config),
     `Precio estimado: ${priceText(config)}`,
     "",
     "¿Podemos coordinar el pedido?",
@@ -57,6 +63,7 @@ export function detailText(config: BouquetConfig): string {
         ]
       : ["Dedicatoria: sin tarjeta"]),
     "",
+    ...discountText(config),
     `Precio estimado: ${priceText(config)}`,
     "Sujeto a disponibilidad y confirmación de Tita.",
   ].join("\n");

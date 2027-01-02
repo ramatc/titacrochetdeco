@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { elements, styles } from "@/data/bouquet";
+import { elements, maxFlowers, styles } from "@/data/bouquet";
 import { getElement, unitPrice } from "./options";
 import { arrange, compose, crowding, neckline, place, STAGE } from "./layout";
 import { addPiece, emptyConfig, moveItem, removeItem, removeLast } from "./config";
@@ -12,7 +12,7 @@ const build = (...pieces: [string, string, number][]): BouquetConfig =>
   }, emptyConfig());
 
 const mixed = () =>
-  build(["girasol", "amarillo", 3], ["rosa", "roja", 4], ["margarita", "blanca", 3], ["lavanda", "violeta", 3], ["tulipan", "rojo", 3]);
+  build(["girasol", "amarillo", 2], ["rosa", "roja", 2], ["margarita", "blanca", 1], ["lavanda", "violeta", 1], ["tulipan", "rojo", 1]);
 
 describe("layout engine", () => {
   it("gives the same composition for the same configuration", () => {
@@ -22,6 +22,7 @@ describe("layout engine", () => {
   it("keeps existing positions when a piece is added or removed", () => {
     const before = mixed();
     const after = addPiece(before, "rosa", "roja");
+    expect(after.items).toHaveLength(before.items.length + 1);
     expect(after.items.slice(0, before.items.length)).toEqual(before.items);
     const removed = removeItem(before, before.items[2].id);
     expect(removed.items).toEqual(before.items.filter((_, i) => i !== 2));
@@ -35,7 +36,7 @@ describe("layout engine", () => {
   it.each(styles.map((s) => s.id))("respects spacing up to capacity in style %s", (styleId) => {
     for (const element of elements) {
       let config: BouquetConfig = { ...emptyConfig(), styleId };
-      for (let i = 0; i < 24; i++) config = addPiece(config, element.id, element.variants[0].id);
+      for (let i = 0; i < maxFlowers; i++) config = addPiece(config, element.id, element.variants[0].id);
       const spacing = styles.find((s) => s.id === styleId)!.spacing;
       config.items.forEach((a, i) =>
         config.items.slice(i + 1).forEach((b) => expect(crowding(a, b)).toBeGreaterThanOrEqual(spacing - 1e-6)),
@@ -55,11 +56,12 @@ describe("layout engine", () => {
         expect(sprite.y + sprite.height / 2).toBeLessThanOrEqual(STAGE.height);
       }
     }
-    expect(config.items).toHaveLength(24);
+    // Every flower plus both Pascals.
+    expect(config.items).toHaveLength(maxFlowers + 2);
   });
 
   it("never buries flowers or leaves in the paper", () => {
-    const cases = [build(["girasol", "amarillo", 3]), build(["rosa", "roja", 1]), mixed(), build(["girasol", "amarillo", 24]), build(["tulipan", "rojo", 2], ["lavanda", "violeta", 2])];
+    const cases = [build(["girasol", "amarillo", 3]), build(["rosa", "roja", 1]), mixed(), build(["girasol", "amarillo", maxFlowers]), build(["tulipan", "rojo", 2], ["lavanda", "violeta", 2])];
     for (const config of cases) {
       const sprites = compose(config);
       const wrap = sprites.find((s) => s.role === "wrap-front")!;
@@ -146,7 +148,7 @@ describe("layout engine", () => {
     const species = elements.filter((e) => e.kind === "flower").map((e) => [e.id, e.variants[0].id] as const);
     const shifts: number[] = [];
     let config = build(["girasol", "amarillo", 1], ["rosa", "roja", 1], ["margarita", "blanca", 1]);
-    while (config.items.length < 24) {
+    while (config.items.length < maxFlowers) {
       const next = addPiece(config, ...species[config.items.length % species.length]);
       const after = compose(next);
       const pieces = compose(config).filter((s) => s.role === "piece");
@@ -156,10 +158,7 @@ describe("layout engine", () => {
       })));
       config = next;
     }
-    // Small bouquets zoom out as they grow; bigger ones hold still.
     expect(Math.max(...shifts)).toBeLessThan(130);
-    const settled = shifts.slice(8).sort((a, b) => a - b);
-    expect(settled[Math.floor(settled.length / 2)]).toBeLessThan(15);
   });
 
   it("places the first flower at the center", () => {

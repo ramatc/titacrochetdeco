@@ -17,8 +17,12 @@ const plain = (text: string) => text.replace(/\u00a0/g, " ");
 
 describe("pieces", () => {
   it("stops at the bouquet and per-piece limits", () => {
-    expect(add(emptyConfig(), "rosa", "roja", 30).items).toHaveLength(24);
+    const full = add(add(emptyConfig(), "rosa", "roja", 5), "girasol", "amarillo", 5);
+    expect(full.items).toHaveLength(8);
     expect(countOf(add(emptyConfig(), "pascal", "verde", 5), "pascal")).toBe(2);
+    // Complements do not take the place of a flower, in either order.
+    expect(add(full, "pascal", "verde", 2).items).toHaveLength(10);
+    expect(add(add(emptyConfig(), "pascal", "verde", 2), "rosa", "roja", 30).items).toHaveLength(10);
   });
 
   it("ignores unknown and unavailable options", () => {
@@ -47,31 +51,61 @@ describe("estimate", () => {
   it("multiplies quantities by unit prices and groups variants", () => {
     const config = add(add(emptyConfig(), "girasol", "amarillo", 2), "rosa", "roja", 1);
     const result = estimate(config);
-    expect(result.total).toBe(2 * 11000 + 12500);
+    expect(result.total).toBe(2 * 11000 + 12500 - 3000);
     expect(result.lines[0]).toMatchObject({ label: "2 girasoles", amount: 22000 });
   });
 
-  it("lists missing prices as pending instead of counting them as zero", () => {
-    const config = { ...add(emptyConfig(), "florcita", "blanca", 2), ribbonId: "roja" };
-    const result = estimate(setCard(config, { enabled: true }));
-    expect(result.total).toBe(0);
-    expect(result.lines.every((line) => line.amount === null)).toBe(true);
-    expect(result.pending).toEqual(["2 florcitas blancas", "Papel kraft", "Cinta roja", "Tarjeta con dedicatoria"]);
+  it.each([[1, 0], [2, 0], [3, 3000], [4, 4000], [8, 8000]])("with %i flowers takes off %i", (quantity, discount) => {
+    const result = estimate(add(emptyConfig(), "rosa", "roja", quantity));
+    expect(result.discount).toBe(discount);
+    expect(result.total).toBe(quantity * 12500 - discount);
+    expect(result.lines.some((line) => line.id === "discount")).toBe(discount > 0);
   });
 
-  it("adds the card's cost once Tita sets it", () => {
+  it("does not count complements towards the discount", () => {
+    const config = add(add(emptyConfig(), "rosa", "roja", 2), "pascal", "verde", 2);
+    expect(estimate(config)).toMatchObject({ discount: 0, total: 2 * 12500 + 2 * 14000 });
+  });
+
+  it("only takes money off flowers with a known price", () => {
+    expect(estimate(add(emptyConfig(), "florcita", "blanca", 3))).toMatchObject({ discount: 0, total: 0 });
+    const mixed = add(add(emptyConfig(), "florcita", "blanca", 2), "rosa", "roja", 1);
+    expect(estimate(mixed)).toMatchObject({ discount: 1000, total: 11500 });
+  });
+
+  it("lists missing prices as pending instead of counting them as zero", () => {
+    const result = estimate(add(emptyConfig(), "florcita", "blanca", 2));
+    expect(result.total).toBe(0);
+    expect(result.lines.every((line) => line.amount === null)).toBe(true);
+    expect(result.pending).toEqual(["2 florcitas blancas", "Papel kraft"]);
+  });
+
+  it("adds tulle, ribbon and card at their confirmed prices", () => {
+    const config = { ...add(emptyConfig(), "rosa", "roja", 1), wrapId: "tul", ribbonId: "celeste" };
+    const result = estimate(setCard(config, { enabled: true }));
+    expect(result.lines.slice(1)).toEqual([
+      { id: "wrap", label: "Tul blanco", amount: 1000 },
+      { id: "ribbon", label: "Cinta celeste", amount: 1000 },
+      { id: "card", label: "Tarjeta con dedicatoria", amount: 1500 },
+    ]);
+    expect(result).toMatchObject({ total: 12500 + 3500, pending: [] });
+    expect(ribbons.every((ribbon) => ribbon.price === 1000)).toBe(true);
+  });
+
+  it("follows the configured card price", () => {
+    const original = cardOptions.price;
     const config = add(emptyConfig(), "rosa", "roja", 1);
     cardOptions.price = 2500;
     try {
       expect(estimate(config).total).toBe(12500);
       expect(estimate(setCard(config, { enabled: true })).total).toBe(15000);
     } finally {
-      cardOptions.price = null;
+      cardOptions.price = original;
     }
   });
 
   it("charges nothing for an empty bouquet", () => {
-    expect(estimate(emptyConfig())).toEqual({ lines: [], total: 0, pending: [] });
+    expect(estimate(emptyConfig())).toEqual({ lines: [], discount: 0, total: 0, pending: [] });
   });
 });
 
@@ -86,7 +120,8 @@ describe("summary", () => {
     expect(text).toContain("Flores:\n- 2 girasoles\n- 1 rosa roja");
     expect(text).toContain("Envoltorio: papel kraft");
     expect(text).toContain("Dedicatoria: incluida");
-    expect(text).toContain("Precio estimado: $ 34.500 + a confirmar: papel kraft, tarjeta con dedicatoria");
+    expect(text).toContain("Precio estimado: $ 33.000 + a confirmar: papel kraft");
+    expect(text).toContain("Descuento por 3 flores o más: -$ 3.000");
     expect(text).toContain("¿Podemos coordinar el pedido?");
     expect(text).not.toContain("Sofía");
   });
@@ -117,9 +152,9 @@ describe("card", () => {
 });
 
 describe("wrapping", () => {
-  it("only offers kraft paper, presets included", () => {
-    expect(wraps.map((wrap) => wrap.id)).toEqual(["kraft"]);
-    expect(presets.every((preset) => preset.wrapId === "kraft")).toBe(true);
+  it("offers kraft as the only paper, plus tulle", () => {
+    expect(wraps.map((wrap) => wrap.id)).toEqual(["kraft", "tul"]);
+    expect(presets.every((preset) => wraps.some((wrap) => wrap.id === preset.wrapId))).toBe(true);
   });
 
   it("offers ribbons in many colors, each with its own image", () => {
@@ -129,8 +164,8 @@ describe("wrapping", () => {
     for (const { asset } of ribbons) expect(existsSync(`public${asset.src}`)).toBe(true);
   });
 
-  it.each(["blanco", "tul"])("moves a bouquet saved with %s to kraft and reports it", (wrapId) => {
-    const config = { ...add(emptyConfig(), "rosa", "roja", 1), wrapId, ribbonId: "roja" };
+  it("moves a bouquet saved with white paper to kraft and reports it", () => {
+    const config = { ...add(emptyConfig(), "rosa", "roja", 1), wrapId: "blanco", ribbonId: "roja" };
     const result = restore(serialize(config))!;
     expect(result.config).toEqual({ ...config, wrapId: "kraft" });
     expect(result.dropped).toBe(1);
@@ -181,6 +216,15 @@ describe("storage", () => {
   it("treats a chosen ribbon as progress worth keeping", () => {
     expect(isEmpty(emptyConfig())).toBe(true);
     expect(isEmpty({ ...emptyConfig(), ribbonId: "roja" })).toBe(false);
+  });
+
+  it("trims a saved bouquet to the flower limit and keeps its complements", () => {
+    const saved = JSON.parse(serialize(add(add(emptyConfig(), "rosa", "roja", 8), "pascal", "verde", 1)));
+    for (let id = 20; id < 24; id++) saved.config.items.unshift({ ...saved.config.items[0], id });
+    const result = restore(JSON.stringify(saved))!;
+    expect(countOf(result.config, "rosa")).toBe(8);
+    expect(countOf(result.config, "pascal")).toBe(1);
+    expect(result.dropped).toBe(4);
   });
 
   it("never reuses an id after restoring", () => {

@@ -1,6 +1,6 @@
-import { cardOptions, elements, maxPieces, styles } from "@/data/bouquet";
+import { cardOptions, elements, styles } from "@/data/bouquet";
 import type { BouquetConfig, BouquetItem } from "@/types/bouquet";
-import { countOf, emptyConfig, setCard } from "./config";
+import { emptyConfig, hasRoom, setCard } from "./config";
 import { getElement, getRibbon, getWrap, isSelectable } from "./options";
 
 /*
@@ -47,9 +47,9 @@ export function restore(raw: string | null): { config: BouquetConfig; dropped: n
   const items: BouquetItem[] = [];
   for (const value of savedItems) {
     const item = readItem(value);
-    if (!item || items.length >= maxPieces || items.some((other) => other.id === item.id)) continue;
-    const max = getElement(item.elementId)?.max ?? maxPieces;
-    if (countOf({ ...base, items }, item.elementId) < max) items.push(item);
+    if (!item || items.some((other) => other.id === item.id)) continue;
+    const element = getElement(item.elementId);
+    if (element && hasRoom({ ...base, items }, element)) items.push(item);
   }
 
   const wrapOk = getWrap(text(saved.wrapId))?.available === true;

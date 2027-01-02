@@ -26,8 +26,11 @@ export const bouquetBuilderLinked: boolean = true;
  */
 export const bouquetBuilderPublished: boolean = false;
 
-/** Limit of what the preview shows clearly, not a commercial rule. */
-export const maxPieces = 24;
+/** Most flowers in one bouquet. Complements have their own `max`. */
+export const maxFlowers = 8;
+
+/** From this many flowers on, every flower in the bouquet costs `perFlower` less (ARS). */
+export const flowerDiscount = { from: 3, perFlower: 1000 };
 
 const image = (name: string, width: number, height: number): Asset => ({
   src: `/images/ramo/${name}.webp`,
@@ -172,16 +175,17 @@ export const styles: BouquetStyle[] = [
 
 export const defaultStyleId = "clasico" as const;
 
-/** Tita only wraps in kraft paper. */
+/** Kraft is the only paper Tita uses; tulle is the alternative. */
 export const wraps: Wrap[] = [
   { id: "kraft", name: "Papel kraft", price: null, available: true, swatch: "#c49a6c", back: image("papel-kraft-atras", 1200, 1500), front: image("papel-kraft-frente", 1200, 1500) },
+  { id: "tul", name: "Tul blanco", price: 1000, available: true, swatch: "#faf9f7", back: image("tul-blanco-atras", 1200, 1500), front: image("tul-blanco-frente", 1200, 1500) },
 ];
 
 const ribbon = (id: string, label: string, swatch: string): Ribbon => ({
   id,
   label,
   name: `Cinta ${label.toLowerCase()}`,
-  price: null,
+  price: 1000,
   available: true,
   swatch,
   asset: image(`cinta-${id}`, 192, 108),
@@ -204,7 +208,7 @@ export const ribbons: Ribbon[] = [
 
 /** Limits are provisional until Tita confirms the printed size. */
 export const cardOptions: CardOptions = {
-  price: null,
+  price: 1500,
   asset: image("tarjeta", 250, 250),
   designs: [{ id: "clasica", name: "Clásica", available: true }],
   limits: { recipient: 40, message: 180, lines: 6, signature: 40 },
@@ -242,7 +246,7 @@ export const presets: Preset[] = [
       { elementId: "tulipan", variantId: "blanco", quantity: 1 },
       { elementId: "lavanda", variantId: "violeta", quantity: 2 },
     ],
-    wrapId: "kraft",
+    wrapId: "tul",
     ribbonId: null,
   },
 ];

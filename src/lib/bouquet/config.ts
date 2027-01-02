@@ -1,5 +1,5 @@
-import { cardOptions, defaultStyleId, maxPieces, wraps } from "@/data/bouquet";
-import type { BouquetCard, BouquetConfig, Preset, StyleId } from "@/types/bouquet";
+import { cardOptions, defaultStyleId, maxFlowers, wraps } from "@/data/bouquet";
+import type { BouquetCard, BouquetConfig, BouquetElement, BouquetItem, Preset, StyleId } from "@/types/bouquet";
 import { arrange, movePiece, place } from "./layout";
 import { fitsStyle, getElement, isSelectable } from "./options";
 
@@ -37,14 +37,24 @@ export function countOf(config: BouquetConfig, elementId: string, variantId?: st
   ).length;
 }
 
+export const flowerCount = (items: BouquetItem[]): number =>
+  items.filter((item) => getElement(item.elementId)?.kind === "flower").length;
+
+/** Whether the limits allow one more unit of a piece. */
+export function hasRoom(config: BouquetConfig, element: BouquetElement): boolean {
+  return (
+    (element.kind !== "flower" || flowerCount(config.items) < maxFlowers) &&
+    (element.max === undefined || countOf(config, element.id) < element.max)
+  );
+}
+
 export function canAdd(config: BouquetConfig, elementId: string, variantId: string): boolean {
   const element = getElement(elementId);
   return (
     element !== undefined &&
     isSelectable(elementId, variantId) &&
     fitsStyle(element, config.styleId) &&
-    config.items.length < maxPieces &&
-    countOf(config, elementId) < (element.max ?? maxPieces)
+    hasRoom(config, element)
   );
 }
 
